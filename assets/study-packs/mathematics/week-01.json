@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "packId": "mathematics-week-01",
+  "subjectId": "mathematics",
+  "weekNumber": 1,
+  "title": "Number Operations",
+  "description": "Demonstration study content for Mathematics Week 1.",
+  "version": 1,
+  "createdAt": "2026-12-01",
+  "requiredQuiz": true,
+  "lessons": [
+    {
+      "id": "math-number-operations",
+      "title": "Number operations",
+      "topicId": "number-operations",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Perform basic number operations accurately."
+      ],
+      "sections": [
+        {
+          "id": "key-concepts",
+          "heading": "Key Concepts",
+          "content": "Addition combines quantities.\nSubtraction finds the difference between quantities.\nMultiplication represents repeated addition.\nDivision shares a quantity into equal parts.\nWhen operations are combined, follow the correct order of operations.",
+          "type": "text"
+        }
+      ],
+      "workedExamples": [
+        {
+          "id": "math-number-operations-example-01",
+          "question": "Simplify: 7 + 5 × 2",
+          "solutionSteps": [
+            "Multiply first: 5 × 2 = 10.",
+            "Then add: 7 + 10 = 17."
+          ],
+          "answer": "17"
+        }
+      ]
+    },
+    {
+      "id": "math-fractions-decimals",
+      "title": "Fractions and decimals",
+      "topicId": "fractions-decimals",
+      "estimatedMinutes": 20,
+      "objectives": [
+        "Recognise simple fractions and express them as decimals."
+      ],
+      "sections": [
+        {
+          "id": "key-concepts",
+          "heading": "Key Concepts",
+          "content": "A fraction represents part of a whole.\nThe numerator is the top number.\nThe denominator is the bottom number.\nA decimal is another way to represent a fractional value.",
+          "type": "text"
+        }
+      ],
+      "workedExamples": [
+        {
+          "id": "math-fractions-decimals-example-01",
+          "question": "Convert 1/4 to a decimal.",
+          "solutionSteps": [
+            "Divide the numerator by the denominator.",
+            "1 ÷ 4 = 0.25."
+          ],
+          "answer": "0.25"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "math-q1",
+      "topicId": "number-operations",
+      "difficulty": "easy",
+      "question": "Simplify: 8 + 4 × 3",
+      "options": ["36", "20", "24", "32"],
+      "correctAnswer": 1,
+      "explanation": "Multiplication comes before addition. 4 × 3 = 12, then 8 + 12 = 20."
+    },
+    {
+      "id": "math-q2",
+      "topicId": "number-operations",
+      "difficulty": "medium",
+      "question": "What is 15% of 200?",
+      "options": ["15", "20", "30", "35"],
+      "correctAnswer": 2,
+      "explanation": "15% of 200 = (15 ÷ 100) × 200 = 30."
+    },
+    {
+      "id": "math-q3",
+      "topicId": "number-operations",
+      "difficulty": "medium",
+      "question": "Evaluate 48 ÷ 6 × 2.",
+      "options": ["4", "8", "16", "24"],
+      "correctAnswer": 2,
+      "explanation": "Division and multiplication have equal priority, so work from left to right: 48 ÷ 6 = 8, then 8 × 2 = 16."
+    },
+    {
+      "id": "math-q4",
+      "topicId": "fractions-decimals",
+      "difficulty": "medium",
+      "question": "Express 0.75 as a fraction in its simplest form.",
+      "options": ["1/2", "2/3", "3/4", "4/5"],
+      "correctAnswer": 2,
+      "explanation": "0.75 = 75/100. Dividing the numerator and denominator by 25 gives 3/4."
+    },
+    {
+      "id": "math-q5",
+      "topicId": "number-operations",
+      "difficulty": "medium",
+      "question": "Find the value of 7² − 5².",
+      "options": ["12", "24", "14", "49"],
+      "correctAnswer": 1,
+      "explanation": "7² − 5² = 49 − 25 = 24."
+    }
+  ]
+}

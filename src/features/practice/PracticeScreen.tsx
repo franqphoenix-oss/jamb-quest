@@ -1,9 +1,14 @@
-import { useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
+import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { mathematicsPractice } from "@/data/quizzes";
+import { useProgress } from "@/hooks/useProgress";
 import { useTheme } from "@/hooks/useTheme";
+import { useStudyPack } from "@/hooks/useStudyPack";
+import { selectQuizQuestions } from "@/quiz/quizEngine";
+import { subjects } from "@/data/subjects";
+import type { SubjectId } from "@/types/subject";
 
 import { styles } from "./PracticeScreen.styles";
 
@@ -11,13 +16,39 @@ const letters = ["A", "B", "C", "D"];
 
 export default function PracticeScreen() {
   const { theme } = useTheme();
+  const { recordQuizSession, isReady } = useProgress();
+  const [subjectId, setSubjectId] = useState<SubjectId>("mathematics");
+  const { pack, isLoading } = useStudyPack(
+    isReady ? subjectId : null,
+    1,
+  );
 
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [finished, setFinished] = useState(false);
+  const [startedAt, setStartedAt] = useState(() => new Date().toISOString());
+  const attemptFinishing = useRef(false);
 
-  const questions = mathematicsPractice.questions;
+  const questionRefs = useMemo(
+    () =>
+      pack
+        ? selectQuizQuestions([pack], {
+            type: "weekly",
+            count: pack.questions.length,
+          })
+        : [],
+    [pack],
+  );
+  const questions = questionRefs.map((reference) => reference.question);
   const question = questions[questionIndex];
+
+  useEffect(() => {
+    setQuestionIndex(0);
+    setAnswers({});
+    setFinished(false);
+    setStartedAt(new Date().toISOString());
+    attemptFinishing.current = false;
+  }, [pack?.packId, pack?.version]);
 
   const selectedAnswer = answers[questionIndex];
   const hasAnswered = selectedAnswer !== undefined;
@@ -39,9 +70,34 @@ export default function PracticeScreen() {
     }));
   };
 
+  const finishQuiz = () => {
+    if (!isReady || !pack || attemptFinishing.current) {
+      return;
+    }
+
+    attemptFinishing.current = true;
+
+    void recordQuizSession({
+      subjectId: pack.subjectId,
+      type: "weekly",
+      startedAt,
+      questions: questionRefs,
+      selectedAnswers: answers,
+    })
+      .then(() => setFinished(true))
+      .catch((error: unknown) => {
+        attemptFinishing.current = false;
+        console.error("Unable to save quiz attempt:", error);
+        Alert.alert(
+          "Unable to save quiz result",
+          "Please try submitting your quiz again.",
+        );
+      });
+  };
+
   const nextQuestion = () => {
     if (questionIndex === questions.length - 1) {
-      setFinished(true);
+      finishQuiz();
       return;
     }
 
@@ -52,7 +108,130 @@ export default function PracticeScreen() {
     setQuestionIndex(0);
     setAnswers({});
     setFinished(false);
+    setStartedAt(new Date().toISOString());
+    attemptFinishing.current = false;
   };
+
+  const subjectSelector = (
+    <View
+      style={{
+        flexDirection: "row",
+        flexWrap: "wrap",
+        gap: 8,
+        marginTop: 16,
+      }}
+    >
+      {subjects.map((subject) => {
+        const selected = subject.id === subjectId;
+        return (
+          <Pressable
+            key={subject.id}
+            accessibilityRole="button"
+            accessibilityState={{ selected }}
+            onPress={() => setSubjectId(subject.id)}
+            style={{
+              backgroundColor: selected
+                ? theme.colors.primary
+                : theme.colors.surface,
+              borderColor: selected
+                ? theme.colors.primary
+                : theme.colors.border,
+              borderWidth: 1,
+              borderRadius: 18,
+              paddingVertical: 7,
+              paddingHorizontal: 11,
+            }}
+          >
+            <Text
+              style={{
+                color: selected ? "#FFFFFF" : theme.colors.textSecondary,
+                fontSize: 11,
+                fontWeight: "700",
+              }}
+            >
+              {subject.shortName}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+
+  if (!isReady || isLoading) {
+    return (
+      <SafeAreaView
+        edges={["top"]}
+        style={[styles.screen, { backgroundColor: theme.colors.background }]}
+      >
+        <View style={styles.content}>
+          <Text style={[styles.heading, { color: theme.colors.text }]}>
+            Practice
+          </Text>
+          <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
+            Loading your study materials...
+          </Text>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (!pack || questions.length === 0) {
+    return (
+      <SafeAreaView
+        edges={["top"]}
+        style={[styles.screen, { backgroundColor: theme.colors.background }]}
+      >
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.content}
+        >
+          <Text style={[styles.heading, { color: theme.colors.text }]}>
+            Practice
+          </Text>
+          <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
+            Test what you've learned and build your confidence.
+          </Text>
+          {subjectSelector}
+          <View
+            style={[
+              styles.resultCard,
+              {
+                backgroundColor: theme.colors.surface,
+                borderColor: theme.colors.border,
+              },
+            ]}
+          >
+            <Text style={styles.resultIcon}>📚</Text>
+            <Text style={[styles.resultTitle, { color: theme.colors.text }]}>
+              No practice pack available
+            </Text>
+            <Text
+              style={[
+                styles.resultDescription,
+                { color: theme.colors.textSecondary },
+              ]}
+            >
+              Import a verified study pack to add practice questions.
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push("/study-packs")}
+              style={[
+                styles.primaryButton,
+                { backgroundColor: theme.colors.primary, width: "100%" },
+              ]}
+            >
+              <Text style={styles.primaryButtonText}>Manage Study Packs</Text>
+            </Pressable>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+  if (!question) {
+    throw new Error("The current practice question is unavailable.");
+  }
 
   const getOptionColors = (optionIndex: number) => {
     if (!hasAnswered) {
@@ -102,6 +281,7 @@ export default function PracticeScreen() {
         <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>
           Test what you've learned and build your confidence.
         </Text>
+        {subjectSelector}
 
         {!finished ? (
           <View
@@ -115,7 +295,7 @@ export default function PracticeScreen() {
           >
             <View style={styles.quizTop}>
               <Text style={[styles.quizLabel, { color: theme.colors.primary }]}>
-                {mathematicsPractice.title}
+                {pack.title}
               </Text>
 
               <Text
@@ -237,10 +417,19 @@ export default function PracticeScreen() {
             {hasAnswered && (
               <Pressable
                 accessibilityRole="button"
+                disabled={
+                  questionIndex === questions.length - 1 && !isReady
+                }
                 onPress={nextQuestion}
                 style={[
                   styles.primaryButton,
-                  { backgroundColor: theme.colors.primary },
+                  {
+                    backgroundColor: theme.colors.primary,
+                    opacity:
+                      questionIndex === questions.length - 1 && !isReady
+                        ? 0.5
+                        : 1,
+                  },
                 ]}
               >
                 <Text style={styles.primaryButtonText}>

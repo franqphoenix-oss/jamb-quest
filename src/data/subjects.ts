@@ -61,9 +61,3 @@ export function getSubjectWeeks(completedWeeks: number): WeekLevel[] {
 
 // Temporary CP-02 baseline.
 // Real progress storage and completion logic will be connected later.
-export const initialSubjectProgress: Record<SubjectId, number> = {
-  mathematics: 0,
-  physics: 0,
-  chemistry: 0,
-  english: 0,
-};

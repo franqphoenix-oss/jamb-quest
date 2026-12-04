@@ -1,3 +1,5 @@
+import type { SubjectId } from "@/types/subject";
+
 export interface QuizQuestion {
   id: string;
   question: string;
@@ -9,6 +11,6 @@ export interface QuizQuestion {
 export interface QuizSet {
   id: string;
   title: string;
-  subjectId: string;
+  subjectId: SubjectId;
   questions: QuizQuestion[];
 }

@@ -4,13 +4,15 @@ import { router } from "expo-router";
 
 import { AppHeader } from "@/components/layout/AppHeader";
 import { SubjectIcon } from "@/components/subjects/SubjectIcon";
-import { initialSubjectProgress, subjects, TOTAL_WEEKS } from "@/data/subjects";
+import { subjects, TOTAL_WEEKS } from "@/data/subjects";
+import { useProgress } from "@/hooks/useProgress";
 import { useTheme } from "@/hooks/useTheme";
 
 import { styles } from "./SubjectsScreen.styles";
 
 export default function SubjectsScreen() {
   const { theme } = useTheme();
+  const { getSubjectStats, isReady } = useProgress();
 
   return (
     <SafeAreaView
@@ -33,7 +35,9 @@ export default function SubjectsScreen() {
 
         <View style={styles.list}>
           {subjects.map((subject) => {
-            const completedWeeks = initialSubjectProgress[subject.id];
+            const completedWeeks = isReady
+              ? getSubjectStats(subject.id).completedWeeks
+              : 0;
 
             const progress = (completedWeeks / TOTAL_WEEKS) * 100;
 

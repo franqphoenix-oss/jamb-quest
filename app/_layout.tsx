@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { useTheme } from '@/hooks/useTheme';
+import { ProgressProvider } from '@/context/ProgressProvider';
 
 function RootNavigator() {
   const { colorScheme, theme } = useTheme();
@@ -23,7 +24,9 @@ function RootNavigator() {
 export default function RootLayout() {
   return (
     <ThemeProvider>
-      <RootNavigator />
+      <ProgressProvider>
+        <RootNavigator />
+      </ProgressProvider>
     </ThemeProvider>
   );
 }

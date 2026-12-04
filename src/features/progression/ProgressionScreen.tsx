@@ -6,10 +6,9 @@ import { SubjectIcon } from "@/components/subjects/SubjectIcon";
 import { WeekStatusIcon } from "@/components/progression/WeekStatusIcon";
 import {
   getSubjectById,
-  getSubjectWeeks,
-  initialSubjectProgress,
   TOTAL_WEEKS,
 } from "@/data/subjects";
+import { useProgress } from "@/hooks/useProgress";
 import { useTheme } from "@/hooks/useTheme";
 
 import { styles } from "./ProgressionScreen.styles";
@@ -22,6 +21,8 @@ export default function ProgressionScreen({
   subjectId,
 }: ProgressionScreenProps) {
   const { theme } = useTheme();
+  const { getCompletedWeeks, getWeekStatus, isWeekAvailable, isReady } =
+    useProgress();
 
   const subject = getSubjectById(subjectId);
 
@@ -42,9 +43,28 @@ export default function ProgressionScreen({
     );
   }
 
-  const completedWeeks = initialSubjectProgress[subject.id];
-  const weeks = getSubjectWeeks(completedWeeks);
+  const completedWeeks = isReady ? getCompletedWeeks(subject.id) : 0;
+  const weeks = Array.from({ length: TOTAL_WEEKS }, (_, index) => {
+    const weekNumber = index + 1;
+    return {
+      weekNumber,
+      status: getWeekStatus(subject.id, weekNumber),
+    };
+  });
   const currentWeek = completedWeeks + 1;
+  const currentWeekHasContent =
+    currentWeek <= TOTAL_WEEKS && isWeekAvailable(subject.id, currentWeek);
+  const nextWeekHasContent =
+    currentWeek < TOTAL_WEEKS &&
+    isWeekAvailable(subject.id, currentWeek + 1);
+  const unlockMessage =
+    completedWeeks >= TOTAL_WEEKS
+      ? "You have completed all 16 weeks!"
+      : !currentWeekHasContent
+        ? "More weeks will become available when their lessons and quizzes are added."
+        : !nextWeekHasContent
+          ? `Complete Week ${currentWeek}. More weeks will open when their study materials are added.`
+          : `Complete Week ${currentWeek} to unlock Week ${currentWeek + 1}`;
 
   return (
     <SafeAreaView
@@ -133,7 +153,7 @@ export default function ProgressionScreen({
             return (
               <Pressable
                 key={week.weekNumber}
-                disabled={isLocked}
+                disabled={!isReady || isLocked}
                 accessibilityRole="button"
                 accessibilityLabel={`Week ${week.weekNumber}, ${week.status}`}
                 onPress={() => {
@@ -202,9 +222,7 @@ export default function ProgressionScreen({
           <Text style={styles.unlockIcon}>⭐</Text>
 
           <Text style={[styles.unlockText, { color: theme.colors.text }]}>
-            {currentWeek < TOTAL_WEEKS
-              ? `Complete Week ${currentWeek} to unlock Week ${currentWeek + 1}`
-              : "You have completed all 16 weeks!"}
+            {unlockMessage}
           </Text>
 
           <Text style={[styles.unlockArrow, { color: theme.colors.primary }]}>

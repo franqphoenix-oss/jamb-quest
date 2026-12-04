@@ -3,20 +3,33 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 
 import { useTheme } from '@/hooks/useTheme';
+import { useProgress } from '@/hooks/useProgress';
+import { TOTAL_WEEKS } from '@/data/subjects';
 import { AppHeader } from '@/components/layout/AppHeader';
 import { styles } from './HomeScreen.styles';
 
 const subjects = [
-  { name: 'Mathematics', icon: '▦', color: '#2563EB' },
-  { name: 'Physics', icon: '⚛', color: '#059669' },
-  { name: 'Chemistry', icon: '⚗', color: '#EA8A28' },
-  { name: 'Use of English', icon: '▤', color: '#9333EA' },
-];
+  { id: 'mathematics', name: 'Mathematics', icon: '▦', color: '#2563EB' },
+  { id: 'physics', name: 'Physics', icon: '⚛', color: '#059669' },
+  { id: 'chemistry', name: 'Chemistry', icon: '⚗', color: '#EA8A28' },
+  { id: 'english', name: 'Use of English', icon: '▤', color: '#9333EA' },
+] as const;
 
 export default function HomeScreen() {
   const { theme } = useTheme();
-  const completedWeeks = 0;
-  const totalWeeks = 16;
+  const { getSubjectStats, isReady } = useProgress();
+
+  const subjectProgress = isReady
+    ? subjects.map((subject) => ({
+        subjectId: subject.id,
+        ...getSubjectStats(subject.id),
+      }))
+    : [];
+  const completedWeeks = subjectProgress.reduce(
+    (total, item) => total + item.completedWeeks,
+    0,
+  );
+  const totalWeeks = TOTAL_WEEKS * subjects.length;
   const progress = completedWeeks / totalWeeks;
 
   return (
@@ -98,35 +111,42 @@ export default function HomeScreen() {
         </Text>
 
         <View style={styles.subjectGrid}>
-          {subjects.map((subject) => (
-            <Pressable
-              key={subject.name}
-              accessibilityRole="button"
-              onPress={() => router.push('/(tabs)/subjects')}
-              style={[
-                styles.subjectCard,
-                {
-                  backgroundColor: theme.colors.surface,
-                  borderColor: theme.colors.border,
-                },
-              ]}
-            >
-              <Text style={[styles.subjectIcon, { color: subject.color }]}>
-                {subject.icon}
-              </Text>
-              <Text style={[styles.subjectName, { color: theme.colors.text }]}>
-                {subject.name}
-              </Text>
-              <Text
+          {subjects.map((subject) => {
+            const completedSubjectWeeks =
+              subjectProgress.find(
+                (item) => item.subjectId === subject.id,
+              )?.completedWeeks ?? 0;
+
+            return (
+              <Pressable
+                key={subject.id}
+                accessibilityRole="button"
+                onPress={() => router.push('/(tabs)/subjects')}
                 style={[
-                  styles.subjectProgress,
-                  { color: theme.colors.textSecondary },
+                  styles.subjectCard,
+                  {
+                    backgroundColor: theme.colors.surface,
+                    borderColor: theme.colors.border,
+                  },
                 ]}
               >
-                0 / 16 weeks
-              </Text>
-            </Pressable>
-          ))}
+                <Text style={[styles.subjectIcon, { color: subject.color }]}>
+                  {subject.icon}
+                </Text>
+                <Text style={[styles.subjectName, { color: theme.colors.text }]}>
+                  {subject.name}
+                </Text>
+                <Text
+                  style={[
+                    styles.subjectProgress,
+                    { color: theme.colors.textSecondary },
+                  ]}
+                >
+                  {completedSubjectWeeks} / {TOTAL_WEEKS} weeks
+                </Text>
+              </Pressable>
+            );
+          })}
         </View>
       </ScrollView>
     </SafeAreaView>

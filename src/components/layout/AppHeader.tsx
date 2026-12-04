@@ -1,4 +1,5 @@
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 
 import { useTheme } from '@/hooks/useTheme';
 
@@ -14,20 +15,31 @@ export function AppHeader() {
         </Text>
       </View>
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Notifications"
-        onPress={() =>
-          Alert.alert(
-            'Notifications',
-            'Study reminders will be available in a later checkpoint.',
-          )
-        }
-        hitSlop={10}
-        style={styles.notification}
-      >
-        <Text style={{ fontSize: 21 }}>🔔</Text>
-      </Pressable>
+      <View style={styles.actions}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Manage study packs"
+          onPress={() => router.push('/study-packs')}
+          hitSlop={10}
+          style={styles.notification}
+        >
+          <Text style={{ fontSize: 20 }}>📦</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Notifications"
+          onPress={() =>
+            Alert.alert(
+              'Notifications',
+              'Study reminders will be available in a later checkpoint.',
+            )
+          }
+          hitSlop={10}
+          style={styles.notification}
+        >
+          <Text style={{ fontSize: 21 }}>🔔</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -58,5 +70,10 @@ const styles = StyleSheet.create({
     height: 38,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  actions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
   },
 });
