@@ -1,15 +1,16 @@
-import { Tabs } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Tabs } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useTheme } from '@/hooks/useTheme';
-import { TabIcon } from '@/components/navigation/TabIcon';
+import { useTheme } from "@/hooks/useTheme";
+import { TabIcon } from "@/components/navigation/TabIcon";
 
 export default function TabLayout() {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const bottomInset = Math.max(insets.bottom, 0);
+
   const tabIconColor = (color: unknown) =>
-    typeof color === 'string' ? color : theme.colors.textSecondary;
+    typeof color === "string" ? color : theme.colors.textSecondary;
 
   return (
     <Tabs
@@ -28,7 +29,7 @@ export default function TabLayout() {
         },
         tabBarLabelStyle: {
           fontSize: 10,
-          fontWeight: '600',
+          fontWeight: "600",
           marginTop: 2,
         },
       }}
@@ -36,36 +37,49 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: "Home",
           tabBarIcon: ({ color }) => (
             <TabIcon name="home" color={tabIconColor(color)} />
           ),
         }}
       />
+
       <Tabs.Screen
         name="subjects"
         options={{
-          title: 'Subjects',
+          title: "Subjects",
           tabBarIcon: ({ color }) => (
             <TabIcon name="subjects" color={tabIconColor(color)} />
           ),
         }}
       />
+
       <Tabs.Screen
         name="practice"
         options={{
-          title: 'Practice',
+          title: "Practice",
           tabBarIcon: ({ color }) => (
             <TabIcon name="practice" color={tabIconColor(color)} />
           ),
         }}
       />
+
       <Tabs.Screen
         name="progress"
         options={{
-          title: 'Progress',
+          title: "Progress",
           tabBarIcon: ({ color }) => (
             <TabIcon name="progress" color={tabIconColor(color)} />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "Settings",
+          tabBarIcon: ({ color }) => (
+            <TabIcon name="settings" color={tabIconColor(color)} />
           ),
         }}
       />
