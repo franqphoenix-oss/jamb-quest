@@ -157,7 +157,7 @@ export default function ProgressionScreen({
                 accessibilityRole="button"
                 accessibilityLabel={`Week ${week.weekNumber}, ${week.status}`}
                 onPress={() => {
-                  if (isCurrent) {
+                  if (isCurrent || isCompleted) {
                     router.push({
                       pathname: "/subjects/[subjectId]/week/[weekNumber]",
                       params: {
