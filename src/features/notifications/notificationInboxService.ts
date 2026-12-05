@@ -138,6 +138,6 @@ export async function getUpcomingNotifications(): Promise<
               : "roadmap",
       } satisfies UpcomingNotification;
     })
-    .filter((item): item is UpcomingNotification => item !== null)
+    .filter((item): item is NonNullable<typeof item> => item !== null)
     .sort((a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute));
 }
