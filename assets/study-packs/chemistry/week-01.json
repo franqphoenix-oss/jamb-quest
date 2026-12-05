@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "packId": "chemistry-week-01",
+  "subjectId": "chemistry",
+  "weekNumber": 1,
+  "title": "Separation of Mixtures",
+  "description": "Distinguish mixtures from pure substances and select suitable physical methods for separating mixtures.",
+  "version": 1,
+  "createdAt": "2026-12-04",
+  "requiredQuiz": true,
+  "lessons": [
+    {
+      "id": "chem-w01-separation-lesson-01",
+      "title": "Mixtures and Physical Separation Methods",
+      "topicId": "separation-of-mixtures",
+      "estimatedMinutes": 40,
+      "objectives": [
+        "Distinguish elements, compounds and mixtures.",
+        "Explain why mixtures can be separated by physical methods.",
+        "Select suitable separation methods based on differences in physical properties.",
+        "Describe filtration, evaporation, crystallisation, distillation, chromatography and use of a separating funnel."
+      ],
+      "sections": [
+        {
+          "id": "chem-w01-s01",
+          "heading": "Pure substances and mixtures",
+          "content": "An element contains one type of atom. A compound contains two or more elements chemically combined in a fixed proportion. A mixture contains two or more substances physically combined in variable proportions. The components of a mixture retain their individual properties and can usually be separated by physical methods.",
+          "type": "text"
+        },
+        {
+          "id": "chem-w01-s02",
+          "heading": "Choosing a separation method",
+          "content": "Separation works by exploiting differences in physical properties such as particle size, solubility, boiling point, density, magnetism or attraction to a stationary phase. First identify the components and the property in which they differ; then select the method.",
+          "type": "text"
+        },
+        {
+          "id": "chem-w01-s03",
+          "heading": "Filtration and evaporation",
+          "content": "Filtration separates an insoluble solid from a liquid using a porous material. The liquid that passes through is the filtrate; the solid left behind is the residue. Evaporation can recover a dissolved solid from a solution, but heating to dryness may not be suitable if the substance decomposes on heating.",
+          "type": "text"
+        },
+        {
+          "id": "chem-w01-s04",
+          "heading": "Crystallisation and distillation",
+          "content": "Crystallisation is used to obtain purer crystals of a dissolved solid. A concentrated solution is prepared and allowed to cool or evaporate slowly so crystals form. Simple distillation separates a solvent from a solution by vaporising it and condensing the vapour. Fractional distillation separates miscible liquids with sufficiently different boiling points using a fractionating column.",
+          "type": "text"
+        },
+        {
+          "id": "chem-w01-s05",
+          "heading": "Other separation methods",
+          "content": "A separating funnel separates immiscible liquids of different densities, such as oil and water. Paper chromatography separates dissolved substances according to their different attractions to the paper and solvent. A magnet can remove a magnetic component from a non-magnetic mixture. Sieving separates solids with different particle sizes.",
+          "type": "text"
+        },
+        {
+          "id": "chem-w01-s06",
+          "heading": "Method selection examples",
+          "content": "Sand and water: filtration. Salt dissolved in water when salt is required: evaporation or crystallisation. Pure water from salt solution: simple distillation. Oil and water: separating funnel. Coloured dyes: paper chromatography. Iron filings mixed with sulphur: magnetic separation can remove the iron.",
+          "type": "text"
+        }
+      ],
+      "workedExamples": [
+        {
+          "id": "chem-w01-ex01",
+          "question": "How would you obtain clean water from a mixture of sand and water?",
+          "solutionSteps": [
+            "Allow the sand to settle if necessary.",
+            "Pour the mixture through filter paper in a funnel.",
+            "Sand remains as the residue while water passes through as the filtrate."
+          ],
+          "answer": "Use filtration; collect the filtrate."
+        },
+        {
+          "id": "chem-w01-ex02",
+          "question": "How can pure water be obtained from salt solution?",
+          "solutionSteps": [
+            "Heat the salt solution in a distillation apparatus.",
+            "Water boils and forms vapour while most dissolved salt remains in the flask.",
+            "Cool the vapour in a condenser and collect the liquid distillate."
+          ],
+          "answer": "Simple distillation."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "chem-w01-q01",
+      "topicId": "separation-of-mixtures",
+      "difficulty": "easy",
+      "question": "Which statement best describes a mixture?",
+      "options": [
+        "Its components are chemically bonded in a fixed ratio",
+        "It contains one type of atom only",
+        "Its components are physically combined and may be in variable proportions",
+        "It cannot be separated by physical methods"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Mixtures are physical combinations with variable composition; their components retain their properties."
+    },
+    {
+      "id": "chem-w01-q02",
+      "topicId": "separation-of-mixtures",
+      "difficulty": "easy",
+      "question": "Which method is suitable for separating insoluble sand from water?",
+      "options": [
+        "Filtration",
+        "Chromatography",
+        "Fractional distillation",
+        "Crystallisation"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Sand is insoluble and is retained by filter paper during filtration."
+    },
+    {
+      "id": "chem-w01-q03",
+      "topicId": "separation-of-mixtures",
+      "difficulty": "medium",
+      "question": "Which apparatus is most suitable for separating oil from water?",
+      "options": [
+        "Burette",
+        "Separating funnel",
+        "Condenser",
+        "Evaporating dish"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Oil and water are immiscible liquids and can be separated using a separating funnel."
+    },
+    {
+      "id": "chem-w01-q04",
+      "topicId": "separation-of-mixtures",
+      "difficulty": "medium",
+      "question": "The separation of coloured dyes in ink is commonly carried out by:",
+      "options": [
+        "Filtration",
+        "Magnetic separation",
+        "Paper chromatography",
+        "Sieving"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Paper chromatography separates dissolved substances based on their different movement through a stationary phase with a solvent."
+    },
+    {
+      "id": "chem-w01-q05",
+      "topicId": "separation-of-mixtures",
+      "difficulty": "hard",
+      "question": "Which method is most appropriate for obtaining pure water from seawater?",
+      "options": [
+        "Filtration only",
+        "Simple distillation",
+        "Sieving",
+        "Use of a magnet"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Dissolved salts do not vaporise with the water under ordinary distillation conditions; the condensed vapour is collected as water."
+    }
+  ]
+}

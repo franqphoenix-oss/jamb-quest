@@ -18,6 +18,42 @@ export type StudyPackImportResult =
   | { status: "duplicate"; pack: StudyPack }
   | { status: "installed"; packId: string; version: number };
 
+async function copyAndValidatePack(
+  asset: DocumentPicker.DocumentPickerAsset,
+): Promise<{ rawContent: string; pack: StudyPack }> {
+  if (asset.size !== undefined && asset.size > MAX_PACK_SIZE_BYTES) {
+    throw new Error("Study pack files must be 5 MB or smaller.");
+  }
+
+  const sourceFile = new File(asset.uri);
+  const cacheCopy = new File(
+    Paths.cache,
+    `study-pack-import-${Date.now()}-${Math.random()
+      .toString(36)
+      .slice(2)}.json`,
+  );
+
+  try {
+    await sourceFile.copy(cacheCopy);
+    const size = asset.size ?? cacheCopy.size;
+    if (size === null || size === undefined || size > MAX_PACK_SIZE_BYTES) {
+      throw new Error("Study pack files must be 5 MB or smaller.");
+    }
+
+    const rawContent = await cacheCopy.text();
+    if (new TextEncoder().encode(rawContent).byteLength > MAX_PACK_SIZE_BYTES) {
+      throw new Error("Study pack files must be 5 MB or smaller.");
+    }
+
+    const parsed: unknown = JSON.parse(rawContent);
+    return { rawContent, pack: validateStudyPack(parsed) };
+  } finally {
+    if (cacheCopy.exists) {
+      cacheCopy.delete();
+    }
+  }
+}
+
 export async function importStudyPack(): Promise<StudyPackImportResult> {
   const selection = await DocumentPicker.getDocumentAsync({
     type: "application/json",
@@ -33,18 +69,7 @@ export async function importStudyPack(): Promise<StudyPackImportResult> {
     throw new Error("No study pack file was selected.");
   }
 
-  const sourceFile = new File(asset.uri);
-  const size = asset.size ?? sourceFile.size;
-  if (size === null || size === undefined || size > MAX_PACK_SIZE_BYTES) {
-    throw new Error("Study pack files must be 5 MB or smaller.");
-  }
-  const rawContent = await sourceFile.text();
-  if (new TextEncoder().encode(rawContent).byteLength > MAX_PACK_SIZE_BYTES) {
-    throw new Error("Study pack files must be 5 MB or smaller.");
-  }
-
-  const parsed: unknown = JSON.parse(rawContent);
-  const pack = validateStudyPack(parsed);
+  const { rawContent, pack } = await copyAndValidatePack(asset);
   const existing = await getPackRecord(pack.packId, pack.version);
   if (existing) {
     await recordImportResult(

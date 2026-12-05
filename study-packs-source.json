@@ -1,0 +1,630 @@
+{
+  "packs": [
+    {
+      "schemaVersion": 1,
+      "packId": "mathematics-week-01",
+      "subjectId": "mathematics",
+      "weekNumber": 1,
+      "title": "Number Bases",
+      "description": "Understand place value in different bases, convert numbers between bases, and perform basic operations.",
+      "version": 1,
+      "createdAt": "2026-12-04",
+      "requiredQuiz": true,
+      "lessons": [
+        {
+          "id": "math-w01-number-bases-lesson-01",
+          "title": "Understanding and Converting Number Bases",
+          "topicId": "number-bases",
+          "estimatedMinutes": 35,
+          "objectives": [
+            "Explain the meaning of a number base and identify the digits allowed in a base.",
+            "Convert whole numbers from base ten to another base.",
+            "Convert numbers from another base to base ten.",
+            "Convert numbers between non-decimal bases using base ten as an intermediate step."
+          ],
+          "sections": [
+            {
+              "id": "math-w01-s01",
+              "heading": "What is a number base?",
+              "content": "A number base tells us how many different digits are used to write numbers in a positional numeral system. Our familiar decimal system has base 10 and uses the digits 0 to 9. Binary has base 2 and uses only 0 and 1. Base five uses 0, 1, 2, 3 and 4. A digit must always be smaller than its base.",
+              "type": "text"
+            },
+            {
+              "id": "math-w01-s02",
+              "heading": "Place value",
+              "content": "In base ten, 4,372 means 4×10³ + 3×10² + 7×10¹ + 2×10⁰. In base b, each position represents a power of b, starting with b⁰ at the right. For example, 231₄ = 2×4² + 3×4¹ + 1×4⁰.",
+              "type": "text"
+            },
+            {
+              "id": "math-w01-s03",
+              "heading": "Converting to base ten",
+              "content": "Expand each digit by its place value and add. Example: 231₄ = 2×16 + 3×4 + 1×1 = 45₁₀. Always check that every digit is valid for the stated base.",
+              "type": "text"
+            },
+            {
+              "id": "math-w01-s04",
+              "heading": "Converting from base ten",
+              "content": "To convert a positive whole number from base ten to base b, divide repeatedly by b. Record each remainder. Read the remainders from bottom to top. Example: 45₁₀ divided repeatedly by 4 gives remainders 1, 3, 2 when read from last to first, so 45₁₀ = 231₄.",
+              "type": "text"
+            },
+            {
+              "id": "math-w01-s05",
+              "heading": "Converting between other bases",
+              "content": "A reliable method is to convert the first number to base ten, then convert that result to the target base. For example, convert 1101₂ to base ten: 8+4+0+1=13. Then convert 13₁₀ to base five: 23₅. Therefore 1101₂ = 23₅.",
+              "type": "text"
+            },
+            {
+              "id": "math-w01-s06",
+              "heading": "Common errors",
+              "content": "Do not use a digit equal to or greater than the base. Do not read repeated-division remainders from top to bottom. Keep the base written as a subscript so you do not confuse numbers from different systems.",
+              "type": "text"
+            }
+          ],
+          "workedExamples": [
+            {
+              "id": "math-w01-ex01",
+              "question": "Convert 324₅ to base ten.",
+              "solutionSteps": [
+                "Expand by powers of five: 3×5² + 2×5¹ + 4×5⁰.",
+                "Calculate: 3×25 + 2×5 + 4.",
+                "Add: 75 + 10 + 4 = 89."
+              ],
+              "answer": "324₅ = 89₁₀"
+            },
+            {
+              "id": "math-w01-ex02",
+              "question": "Convert 58₁₀ to base two.",
+              "solutionSteps": [
+                "58 ÷ 2 = 29 remainder 0.",
+                "29 ÷ 2 = 14 remainder 1.",
+                "14 ÷ 2 = 7 remainder 0.",
+                "7 ÷ 2 = 3 remainder 1.",
+                "3 ÷ 2 = 1 remainder 1.",
+                "1 ÷ 2 = 0 remainder 1.",
+                "Read the remainders upwards."
+              ],
+              "answer": "58₁₀ = 111010₂"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "math-w01-q01",
+          "topicId": "number-bases",
+          "difficulty": "easy",
+          "question": "Which digits are permitted in base five?",
+          "options": [
+            "0, 1, 2, 3, 4",
+            "0, 1, 2, 3, 4, 5",
+            "1, 2, 3, 4, 5",
+            "0, 1, 2, 3, 4, 5, 6"
+          ],
+          "correctAnswer": 0,
+          "explanation": "A base b uses digits from 0 up to b−1. Therefore base five uses 0 through 4."
+        },
+        {
+          "id": "math-w01-q02",
+          "topicId": "number-bases",
+          "difficulty": "medium",
+          "question": "What is the value of 132₄ in base ten?",
+          "options": [
+            "26",
+            "30",
+            "27",
+            "32"
+          ],
+          "correctAnswer": 1,
+          "explanation": "1×4² + 3×4 + 2 = 16 + 12 + 2 = 30."
+        },
+        {
+          "id": "math-w01-q03",
+          "topicId": "number-bases",
+          "difficulty": "medium",
+          "question": "Convert 19₁₀ to base three.",
+          "options": [
+            "201₃",
+            "202₃",
+            "210₃",
+            "211₃"
+          ],
+          "correctAnswer": 0,
+          "explanation": "19 = 2×9 + 0×3 + 1, so 19₁₀ = 201₃."
+        },
+        {
+          "id": "math-w01-q04",
+          "topicId": "number-bases",
+          "difficulty": "easy",
+          "question": "What is 1011₂ in base ten?",
+          "options": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "correctAnswer": 2,
+          "explanation": "1×8 + 0×4 + 1×2 + 1×1 = 11."
+        },
+        {
+          "id": "math-w01-q05",
+          "topicId": "number-bases",
+          "difficulty": "hard",
+          "question": "Which of these is NOT a valid base-six numeral?",
+          "options": [
+            "245₆",
+            "510₆",
+            "623₆",
+            "105₆"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Base six permits only digits 0 to 5, so the digit 6 makes 623₆ invalid."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "packId": "physics-week-01",
+      "subjectId": "physics",
+      "weekNumber": 1,
+      "title": "Measurements and Units",
+      "description": "Learn physical quantities, SI units, measuring instruments, accuracy, precision and simple measurement calculations.",
+      "version": 1,
+      "createdAt": "2026-12-04",
+      "requiredQuiz": true,
+      "lessons": [
+        {
+          "id": "physics-w01-measurements-lesson-01",
+          "title": "Physical Quantities, SI Units and Measurement",
+          "topicId": "measurements-and-units",
+          "estimatedMinutes": 35,
+          "objectives": [
+            "Distinguish fundamental and derived physical quantities.",
+            "Recall common SI base units and symbols.",
+            "Choose suitable instruments for common measurements.",
+            "Explain accuracy, precision and sources of measurement error."
+          ],
+          "sections": [
+            {
+              "id": "phys-w01-s01",
+              "heading": "Physical quantities",
+              "content": "A physical quantity is a property that can be measured and expressed as a number with a unit. Examples include length, mass, time, temperature, area and speed. A measurement without a unit is incomplete because the unit gives the scale used.",
+              "type": "text"
+            },
+            {
+              "id": "phys-w01-s02",
+              "heading": "Fundamental and derived quantities",
+              "content": "Fundamental quantities are independent quantities from which other quantities can be defined. In the SI system, the seven base quantities are length (metre, m), mass (kilogram, kg), time (second, s), electric current (ampere, A), thermodynamic temperature (kelvin, K), amount of substance (mole, mol) and luminous intensity (candela, cd). Derived quantities are formed from base quantities; for example, speed = distance/time and its SI unit is m s⁻¹.",
+              "type": "text"
+            },
+            {
+              "id": "phys-w01-s03",
+              "heading": "Measuring instruments",
+              "content": "A metre rule or tape measures ordinary lengths. A vernier caliper measures internal or external dimensions and depths more precisely than a metre rule. A micrometer screw gauge measures very small thicknesses or diameters. A stopwatch measures time, while a beam balance measures mass. Choose an instrument whose range and resolution suit the measurement.",
+              "type": "text"
+            },
+            {
+              "id": "phys-w01-s04",
+              "heading": "Accuracy, precision and errors",
+              "content": "Accuracy describes how close a measurement is to the accepted value. Precision describes how close repeated measurements are to one another. Random errors cause readings to vary unpredictably; repeating measurements and taking an average can reduce their effect. Systematic errors shift readings consistently, for example when an instrument has a zero error.",
+              "type": "text"
+            },
+            {
+              "id": "phys-w01-s05",
+              "heading": "Recording measurements",
+              "content": "Record a measurement with its unit and sensible precision. Avoid reporting more decimal places than the instrument supports. For repeated readings of the same quantity, calculate the mean by adding the readings and dividing by the number of readings.",
+              "type": "text"
+            }
+          ],
+          "workedExamples": [
+            {
+              "id": "phys-w01-ex01",
+              "question": "A student records times of 2.1 s, 2.3 s and 2.2 s. Find the mean time.",
+              "solutionSteps": [
+                "Add the readings: 2.1 + 2.3 + 2.2 = 6.6 s.",
+                "Divide by the number of readings, 3.",
+                "Mean = 6.6 ÷ 3 = 2.2 s."
+              ],
+              "answer": "2.2 s"
+            },
+            {
+              "id": "phys-w01-ex02",
+              "question": "A car travels 150 m in 10 s. Calculate its average speed.",
+              "solutionSteps": [
+                "Use speed = distance ÷ time.",
+                "Substitute: speed = 150 m ÷ 10 s.",
+                "Calculate and attach the SI unit."
+              ],
+              "answer": "15 m s⁻¹"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "phys-w01-q01",
+          "topicId": "measurements-and-units",
+          "difficulty": "easy",
+          "question": "What is the SI base unit of mass?",
+          "options": [
+            "gram (g)",
+            "kilogram (kg)",
+            "newton (N)",
+            "pound (lb)"
+          ],
+          "correctAnswer": 1,
+          "explanation": "The SI base unit of mass is the kilogram, symbol kg."
+        },
+        {
+          "id": "phys-w01-q02",
+          "topicId": "measurements-and-units",
+          "difficulty": "medium",
+          "question": "Which instrument is most suitable for measuring the diameter of a thin wire?",
+          "options": [
+            "Metre rule",
+            "Stopwatch",
+            "Micrometer screw gauge",
+            "Thermometer"
+          ],
+          "correctAnswer": 2,
+          "explanation": "A micrometer screw gauge is designed for small thicknesses and diameters."
+        },
+        {
+          "id": "phys-w01-q03",
+          "topicId": "measurements-and-units",
+          "difficulty": "easy",
+          "question": "Which of the following is a derived quantity?",
+          "options": [
+            "Time",
+            "Length",
+            "Mass",
+            "Speed"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Speed is derived from length divided by time."
+        },
+        {
+          "id": "phys-w01-q04",
+          "topicId": "measurements-and-units",
+          "difficulty": "medium",
+          "question": "A measurement is accurate when it is:",
+          "options": [
+            "Repeated many times",
+            "Close to the accepted value",
+            "Written to many decimal places",
+            "Always a whole number"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Accuracy is closeness to the accepted or true value."
+        },
+        {
+          "id": "phys-w01-q05",
+          "topicId": "measurements-and-units",
+          "difficulty": "medium",
+          "question": "A body travels 72 m in 6 s. Its average speed is:",
+          "options": [
+            "12 m s⁻¹",
+            "18 m s⁻¹",
+            "66 m s⁻¹",
+            "432 m s⁻¹"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Average speed = distance/time = 72/6 = 12 m s⁻¹."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "packId": "chemistry-week-01",
+      "subjectId": "chemistry",
+      "weekNumber": 1,
+      "title": "Separation of Mixtures",
+      "description": "Distinguish mixtures from pure substances and select suitable physical methods for separating mixtures.",
+      "version": 1,
+      "createdAt": "2026-12-04",
+      "requiredQuiz": true,
+      "lessons": [
+        {
+          "id": "chem-w01-separation-lesson-01",
+          "title": "Mixtures and Physical Separation Methods",
+          "topicId": "separation-of-mixtures",
+          "estimatedMinutes": 40,
+          "objectives": [
+            "Distinguish elements, compounds and mixtures.",
+            "Explain why mixtures can be separated by physical methods.",
+            "Select suitable separation methods based on differences in physical properties.",
+            "Describe filtration, evaporation, crystallisation, distillation, chromatography and use of a separating funnel."
+          ],
+          "sections": [
+            {
+              "id": "chem-w01-s01",
+              "heading": "Pure substances and mixtures",
+              "content": "An element contains one type of atom. A compound contains two or more elements chemically combined in a fixed proportion. A mixture contains two or more substances physically combined in variable proportions. The components of a mixture retain their individual properties and can usually be separated by physical methods.",
+              "type": "text"
+            },
+            {
+              "id": "chem-w01-s02",
+              "heading": "Choosing a separation method",
+              "content": "Separation works by exploiting differences in physical properties such as particle size, solubility, boiling point, density, magnetism or attraction to a stationary phase. First identify the components and the property in which they differ; then select the method.",
+              "type": "text"
+            },
+            {
+              "id": "chem-w01-s03",
+              "heading": "Filtration and evaporation",
+              "content": "Filtration separates an insoluble solid from a liquid using a porous material. The liquid that passes through is the filtrate; the solid left behind is the residue. Evaporation can recover a dissolved solid from a solution, but heating to dryness may not be suitable if the substance decomposes on heating.",
+              "type": "text"
+            },
+            {
+              "id": "chem-w01-s04",
+              "heading": "Crystallisation and distillation",
+              "content": "Crystallisation is used to obtain purer crystals of a dissolved solid. A concentrated solution is prepared and allowed to cool or evaporate slowly so crystals form. Simple distillation separates a solvent from a solution by vaporising it and condensing the vapour. Fractional distillation separates miscible liquids with sufficiently different boiling points using a fractionating column.",
+              "type": "text"
+            },
+            {
+              "id": "chem-w01-s05",
+              "heading": "Other separation methods",
+              "content": "A separating funnel separates immiscible liquids of different densities, such as oil and water. Paper chromatography separates dissolved substances according to their different attractions to the paper and solvent. A magnet can remove a magnetic component from a non-magnetic mixture. Sieving separates solids with different particle sizes.",
+              "type": "text"
+            },
+            {
+              "id": "chem-w01-s06",
+              "heading": "Method selection examples",
+              "content": "Sand and water: filtration. Salt dissolved in water when salt is required: evaporation or crystallisation. Pure water from salt solution: simple distillation. Oil and water: separating funnel. Coloured dyes: paper chromatography. Iron filings mixed with sulphur: magnetic separation can remove the iron.",
+              "type": "text"
+            }
+          ],
+          "workedExamples": [
+            {
+              "id": "chem-w01-ex01",
+              "question": "How would you obtain clean water from a mixture of sand and water?",
+              "solutionSteps": [
+                "Allow the sand to settle if necessary.",
+                "Pour the mixture through filter paper in a funnel.",
+                "Sand remains as the residue while water passes through as the filtrate."
+              ],
+              "answer": "Use filtration; collect the filtrate."
+            },
+            {
+              "id": "chem-w01-ex02",
+              "question": "How can pure water be obtained from salt solution?",
+              "solutionSteps": [
+                "Heat the salt solution in a distillation apparatus.",
+                "Water boils and forms vapour while most dissolved salt remains in the flask.",
+                "Cool the vapour in a condenser and collect the liquid distillate."
+              ],
+              "answer": "Simple distillation."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "chem-w01-q01",
+          "topicId": "separation-of-mixtures",
+          "difficulty": "easy",
+          "question": "Which statement best describes a mixture?",
+          "options": [
+            "Its components are chemically bonded in a fixed ratio",
+            "It contains one type of atom only",
+            "Its components are physically combined and may be in variable proportions",
+            "It cannot be separated by physical methods"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Mixtures are physical combinations with variable composition; their components retain their properties."
+        },
+        {
+          "id": "chem-w01-q02",
+          "topicId": "separation-of-mixtures",
+          "difficulty": "easy",
+          "question": "Which method is suitable for separating insoluble sand from water?",
+          "options": [
+            "Filtration",
+            "Chromatography",
+            "Fractional distillation",
+            "Crystallisation"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Sand is insoluble and is retained by filter paper during filtration."
+        },
+        {
+          "id": "chem-w01-q03",
+          "topicId": "separation-of-mixtures",
+          "difficulty": "medium",
+          "question": "Which apparatus is most suitable for separating oil from water?",
+          "options": [
+            "Burette",
+            "Separating funnel",
+            "Condenser",
+            "Evaporating dish"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Oil and water are immiscible liquids and can be separated using a separating funnel."
+        },
+        {
+          "id": "chem-w01-q04",
+          "topicId": "separation-of-mixtures",
+          "difficulty": "medium",
+          "question": "The separation of coloured dyes in ink is commonly carried out by:",
+          "options": [
+            "Filtration",
+            "Magnetic separation",
+            "Paper chromatography",
+            "Sieving"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Paper chromatography separates dissolved substances based on their different movement through a stationary phase with a solvent."
+        },
+        {
+          "id": "chem-w01-q05",
+          "topicId": "separation-of-mixtures",
+          "difficulty": "hard",
+          "question": "Which method is most appropriate for obtaining pure water from seawater?",
+          "options": [
+            "Filtration only",
+            "Simple distillation",
+            "Sieving",
+            "Use of a magnet"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Dissolved salts do not vaporise with the water under ordinary distillation conditions; the condensed vapour is collected as water."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "packId": "english-week-01",
+      "subjectId": "english",
+      "weekNumber": 1,
+      "title": "Comprehension and Summary",
+      "description": "Develop active reading, identify main ideas and supporting details, infer meaning from context, and write concise summaries.",
+      "version": 1,
+      "createdAt": "2026-12-04",
+      "requiredQuiz": true,
+      "lessons": [
+        {
+          "id": "english-w01-comprehension-lesson-01",
+          "title": "Reading for Meaning and Summarising",
+          "topicId": "comprehension-and-summary",
+          "estimatedMinutes": 40,
+          "objectives": [
+            "Identify the central idea and supporting details in a passage.",
+            "Distinguish explicit information from reasonable inference.",
+            "Use context to interpret unfamiliar words and expressions.",
+            "Produce concise summaries without changing the writer's meaning."
+          ],
+          "sections": [
+            {
+              "id": "eng-w01-s01",
+              "heading": "What comprehension tests",
+              "content": "Comprehension tests whether you understand what a passage says and implies. Questions may ask for the main idea, specific details, the meaning of a word in context, the writer's attitude, a reference, or a conclusion supported by the passage. Base answers on the passage rather than outside assumptions.",
+              "type": "text"
+            },
+            {
+              "id": "eng-w01-s02",
+              "heading": "Main idea and supporting details",
+              "content": "The main idea is the central point the writer wants to communicate. Supporting details explain, illustrate or provide evidence for it. A useful reading method is to ask: what is this paragraph mainly about, and which sentence or details support that point? A topic is not always the same as the main idea.",
+              "type": "text"
+            },
+            {
+              "id": "eng-w01-s03",
+              "heading": "Inference and context clues",
+              "content": "An inference is a conclusion drawn from clues in the passage. It must be supported by the text. Context clues include definitions, examples, contrast, cause and effect, and the general sense of a sentence. When asked for a word's meaning in context, choose the meaning that fits that particular sentence.",
+              "type": "text"
+            },
+            {
+              "id": "eng-w01-s04",
+              "heading": "Summary writing",
+              "content": "A summary gives the essential points in fewer words. Identify the key ideas, remove repetition and minor examples, combine related points, and express them clearly in your own words. Do not add personal opinions or information that the passage does not support.",
+              "type": "text"
+            },
+            {
+              "id": "eng-w01-s05",
+              "heading": "A short practice passage",
+              "content": "Read this passage: 'When the town library extended its opening hours, more students began visiting after school. Some came to borrow books, while others used the quiet reading space. The librarian introduced a simple booking system to ensure that everyone could use the computers fairly. Within a few weeks, complaints about overcrowding had reduced.' The central idea is that extending library access and organising its facilities improved students' use of the library.",
+              "type": "text"
+            },
+            {
+              "id": "eng-w01-s06",
+              "heading": "Exam technique",
+              "content": "Read the question carefully and identify what it requires. Return to the relevant part of the passage, check the surrounding sentences, and eliminate options that are too broad, too narrow or unsupported. For summary tasks, obey the requested length and preserve the passage's meaning.",
+              "type": "text"
+            }
+          ],
+          "workedExamples": [
+            {
+              "id": "eng-w01-ex01",
+              "question": "From the practice passage, why did the librarian introduce a booking system?",
+              "solutionSteps": [
+                "Locate the sentence about the booking system.",
+                "It says the system was introduced to ensure fair use of the computers.",
+                "Answer using that stated reason, not an invented explanation."
+              ],
+              "answer": "To ensure that everyone could use the computers fairly."
+            },
+            {
+              "id": "eng-w01-ex02",
+              "question": "Summarise the practice passage in one sentence.",
+              "solutionSteps": [
+                "Identify the key actions: longer opening hours and a computer booking system.",
+                "Identify the outcome: improved access and fewer complaints.",
+                "Combine the essential points without minor details."
+              ],
+              "answer": "Longer opening hours and an organised computer booking system improved students' access to the library and reduced overcrowding complaints."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "eng-w01-q01",
+          "topicId": "comprehension-and-summary",
+          "difficulty": "easy",
+          "question": "In comprehension, the main idea of a passage is:",
+          "options": [
+            "A minor example",
+            "The central point the writer communicates",
+            "A word's dictionary meaning",
+            "The reader's personal opinion"
+          ],
+          "correctAnswer": 1,
+          "explanation": "The main idea is the central message or point developed by the passage."
+        },
+        {
+          "id": "eng-w01-q02",
+          "topicId": "comprehension-and-summary",
+          "difficulty": "medium",
+          "question": "A conclusion drawn from clues in a passage, rather than stated directly, is called:",
+          "options": [
+            "An inference",
+            "A quotation",
+            "A title",
+            "A repetition"
+          ],
+          "correctAnswer": 0,
+          "explanation": "An inference is a conclusion supported by evidence or clues in the text."
+        },
+        {
+          "id": "eng-w01-q03",
+          "topicId": "comprehension-and-summary",
+          "difficulty": "easy",
+          "question": "Which should normally be excluded from a concise summary?",
+          "options": [
+            "Essential main points",
+            "Relevant conclusions",
+            "Repeated minor details",
+            "The central message"
+          ],
+          "correctAnswer": 2,
+          "explanation": "A concise summary removes repetition and minor details while preserving essential ideas."
+        },
+        {
+          "id": "eng-w01-q04",
+          "topicId": "comprehension-and-summary",
+          "difficulty": "medium",
+          "question": "In the practice passage, what happened after the library introduced the booking system and extended its hours?",
+          "options": [
+            "The library closed earlier",
+            "Complaints about overcrowding reduced",
+            "Students stopped borrowing books",
+            "The computers were removed"
+          ],
+          "correctAnswer": 1,
+          "explanation": "The final sentence explicitly states that complaints about overcrowding had reduced."
+        },
+        {
+          "id": "eng-w01-q05",
+          "topicId": "comprehension-and-summary",
+          "difficulty": "hard",
+          "question": "When a question asks for the meaning of a word 'as used in the passage', what is the best approach?",
+          "options": [
+            "Always choose its first dictionary meaning",
+            "Use the meaning that fits the surrounding context",
+            "Guess from the word's length",
+            "Ignore the sentence containing it"
+          ],
+          "correctAnswer": 1,
+          "explanation": "A word may have several meanings; context determines the meaning intended in that passage."
+        }
+      ]
+    }
+  ]
+}

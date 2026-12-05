@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "packId": "english-week-01",
+  "subjectId": "english",
+  "weekNumber": 1,
+  "title": "Comprehension and Summary",
+  "description": "Develop active reading, identify main ideas and supporting details, infer meaning from context, and write concise summaries.",
+  "version": 1,
+  "createdAt": "2026-12-04",
+  "requiredQuiz": true,
+  "lessons": [
+    {
+      "id": "english-w01-comprehension-lesson-01",
+      "title": "Reading for Meaning and Summarising",
+      "topicId": "comprehension-and-summary",
+      "estimatedMinutes": 40,
+      "objectives": [
+        "Identify the central idea and supporting details in a passage.",
+        "Distinguish explicit information from reasonable inference.",
+        "Use context to interpret unfamiliar words and expressions.",
+        "Produce concise summaries without changing the writer's meaning."
+      ],
+      "sections": [
+        {
+          "id": "eng-w01-s01",
+          "heading": "What comprehension tests",
+          "content": "Comprehension tests whether you understand what a passage says and implies. Questions may ask for the main idea, specific details, the meaning of a word in context, the writer's attitude, a reference, or a conclusion supported by the passage. Base answers on the passage rather than outside assumptions.",
+          "type": "text"
+        },
+        {
+          "id": "eng-w01-s02",
+          "heading": "Main idea and supporting details",
+          "content": "The main idea is the central point the writer wants to communicate. Supporting details explain, illustrate or provide evidence for it. A useful reading method is to ask: what is this paragraph mainly about, and which sentence or details support that point? A topic is not always the same as the main idea.",
+          "type": "text"
+        },
+        {
+          "id": "eng-w01-s03",
+          "heading": "Inference and context clues",
+          "content": "An inference is a conclusion drawn from clues in the passage. It must be supported by the text. Context clues include definitions, examples, contrast, cause and effect, and the general sense of a sentence. When asked for a word's meaning in context, choose the meaning that fits that particular sentence.",
+          "type": "text"
+        },
+        {
+          "id": "eng-w01-s04",
+          "heading": "Summary writing",
+          "content": "A summary gives the essential points in fewer words. Identify the key ideas, remove repetition and minor examples, combine related points, and express them clearly in your own words. Do not add personal opinions or information that the passage does not support.",
+          "type": "text"
+        },
+        {
+          "id": "eng-w01-s05",
+          "heading": "A short practice passage",
+          "content": "Read this passage: 'When the town library extended its opening hours, more students began visiting after school. Some came to borrow books, while others used the quiet reading space. The librarian introduced a simple booking system to ensure that everyone could use the computers fairly. Within a few weeks, complaints about overcrowding had reduced.' The central idea is that extending library access and organising its facilities improved students' use of the library.",
+          "type": "text"
+        },
+        {
+          "id": "eng-w01-s06",
+          "heading": "Exam technique",
+          "content": "Read the question carefully and identify what it requires. Return to the relevant part of the passage, check the surrounding sentences, and eliminate options that are too broad, too narrow or unsupported. For summary tasks, obey the requested length and preserve the passage's meaning.",
+          "type": "text"
+        }
+      ],
+      "workedExamples": [
+        {
+          "id": "eng-w01-ex01",
+          "question": "From the practice passage, why did the librarian introduce a booking system?",
+          "solutionSteps": [
+            "Locate the sentence about the booking system.",
+            "It says the system was introduced to ensure fair use of the computers.",
+            "Answer using that stated reason, not an invented explanation."
+          ],
+          "answer": "To ensure that everyone could use the computers fairly."
+        },
+        {
+          "id": "eng-w01-ex02",
+          "question": "Summarise the practice passage in one sentence.",
+          "solutionSteps": [
+            "Identify the key actions: longer opening hours and a computer booking system.",
+            "Identify the outcome: improved access and fewer complaints.",
+            "Combine the essential points without minor details."
+          ],
+          "answer": "Longer opening hours and an organised computer booking system improved students' access to the library and reduced overcrowding complaints."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "eng-w01-q01",
+      "topicId": "comprehension-and-summary",
+      "difficulty": "easy",
+      "question": "In comprehension, the main idea of a passage is:",
+      "options": [
+        "A minor example",
+        "The central point the writer communicates",
+        "A word's dictionary meaning",
+        "The reader's personal opinion"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The main idea is the central message or point developed by the passage."
+    },
+    {
+      "id": "eng-w01-q02",
+      "topicId": "comprehension-and-summary",
+      "difficulty": "medium",
+      "question": "A conclusion drawn from clues in a passage, rather than stated directly, is called:",
+      "options": [
+        "An inference",
+        "A quotation",
+        "A title",
+        "A repetition"
+      ],
+      "correctAnswer": 0,
+      "explanation": "An inference is a conclusion supported by evidence or clues in the text."
+    },
+    {
+      "id": "eng-w01-q03",
+      "topicId": "comprehension-and-summary",
+      "difficulty": "easy",
+      "question": "Which should normally be excluded from a concise summary?",
+      "options": [
+        "Essential main points",
+        "Relevant conclusions",
+        "Repeated minor details",
+        "The central message"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A concise summary removes repetition and minor details while preserving essential ideas."
+    },
+    {
+      "id": "eng-w01-q04",
+      "topicId": "comprehension-and-summary",
+      "difficulty": "medium",
+      "question": "In the practice passage, what happened after the library introduced the booking system and extended its hours?",
+      "options": [
+        "The library closed earlier",
+        "Complaints about overcrowding reduced",
+        "Students stopped borrowing books",
+        "The computers were removed"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The final sentence explicitly states that complaints about overcrowding had reduced."
+    },
+    {
+      "id": "eng-w01-q05",
+      "topicId": "comprehension-and-summary",
+      "difficulty": "hard",
+      "question": "When a question asks for the meaning of a word 'as used in the passage', what is the best approach?",
+      "options": [
+        "Always choose its first dictionary meaning",
+        "Use the meaning that fits the surrounding context",
+        "Guess from the word's length",
+        "Ignore the sentence containing it"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A word may have several meanings; context determines the meaning intended in that passage."
+    }
+  ]
+}

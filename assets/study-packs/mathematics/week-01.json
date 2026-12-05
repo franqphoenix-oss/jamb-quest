@@ -3,114 +3,159 @@
   "packId": "mathematics-week-01",
   "subjectId": "mathematics",
   "weekNumber": 1,
-  "title": "Number Operations",
-  "description": "Demonstration study content for Mathematics Week 1.",
+  "title": "Number Bases",
+  "description": "Understand place value in different bases, convert numbers between bases, and perform basic operations.",
   "version": 1,
-  "createdAt": "2026-12-01",
+  "createdAt": "2026-12-04",
   "requiredQuiz": true,
   "lessons": [
     {
-      "id": "math-number-operations",
-      "title": "Number operations",
-      "topicId": "number-operations",
-      "estimatedMinutes": 20,
+      "id": "math-w01-number-bases-lesson-01",
+      "title": "Understanding and Converting Number Bases",
+      "topicId": "number-bases",
+      "estimatedMinutes": 35,
       "objectives": [
-        "Perform basic number operations accurately."
+        "Explain the meaning of a number base and identify the digits allowed in a base.",
+        "Convert whole numbers from base ten to another base.",
+        "Convert numbers from another base to base ten.",
+        "Convert numbers between non-decimal bases using base ten as an intermediate step."
       ],
       "sections": [
         {
-          "id": "key-concepts",
-          "heading": "Key Concepts",
-          "content": "Addition combines quantities.\nSubtraction finds the difference between quantities.\nMultiplication represents repeated addition.\nDivision shares a quantity into equal parts.\nWhen operations are combined, follow the correct order of operations.",
+          "id": "math-w01-s01",
+          "heading": "What is a number base?",
+          "content": "A number base tells us how many different digits are used to write numbers in a positional numeral system. Our familiar decimal system has base 10 and uses the digits 0 to 9. Binary has base 2 and uses only 0 and 1. Base five uses 0, 1, 2, 3 and 4. A digit must always be smaller than its base.",
+          "type": "text"
+        },
+        {
+          "id": "math-w01-s02",
+          "heading": "Place value",
+          "content": "In base ten, 4,372 means 4×10³ + 3×10² + 7×10¹ + 2×10⁰. In base b, each position represents a power of b, starting with b⁰ at the right. For example, 231₄ = 2×4² + 3×4¹ + 1×4⁰.",
+          "type": "text"
+        },
+        {
+          "id": "math-w01-s03",
+          "heading": "Converting to base ten",
+          "content": "Expand each digit by its place value and add. Example: 231₄ = 2×16 + 3×4 + 1×1 = 45₁₀. Always check that every digit is valid for the stated base.",
+          "type": "text"
+        },
+        {
+          "id": "math-w01-s04",
+          "heading": "Converting from base ten",
+          "content": "To convert a positive whole number from base ten to base b, divide repeatedly by b. Record each remainder. Read the remainders from bottom to top. Example: 45₁₀ divided repeatedly by 4 gives remainders 1, 3, 2 when read from last to first, so 45₁₀ = 231₄.",
+          "type": "text"
+        },
+        {
+          "id": "math-w01-s05",
+          "heading": "Converting between other bases",
+          "content": "A reliable method is to convert the first number to base ten, then convert that result to the target base. For example, convert 1101₂ to base ten: 8+4+0+1=13. Then convert 13₁₀ to base five: 23₅. Therefore 1101₂ = 23₅.",
+          "type": "text"
+        },
+        {
+          "id": "math-w01-s06",
+          "heading": "Common errors",
+          "content": "Do not use a digit equal to or greater than the base. Do not read repeated-division remainders from top to bottom. Keep the base written as a subscript so you do not confuse numbers from different systems.",
           "type": "text"
         }
       ],
       "workedExamples": [
         {
-          "id": "math-number-operations-example-01",
-          "question": "Simplify: 7 + 5 × 2",
+          "id": "math-w01-ex01",
+          "question": "Convert 324₅ to base ten.",
           "solutionSteps": [
-            "Multiply first: 5 × 2 = 10.",
-            "Then add: 7 + 10 = 17."
+            "Expand by powers of five: 3×5² + 2×5¹ + 4×5⁰.",
+            "Calculate: 3×25 + 2×5 + 4.",
+            "Add: 75 + 10 + 4 = 89."
           ],
-          "answer": "17"
-        }
-      ]
-    },
-    {
-      "id": "math-fractions-decimals",
-      "title": "Fractions and decimals",
-      "topicId": "fractions-decimals",
-      "estimatedMinutes": 20,
-      "objectives": [
-        "Recognise simple fractions and express them as decimals."
-      ],
-      "sections": [
+          "answer": "324₅ = 89₁₀"
+        },
         {
-          "id": "key-concepts",
-          "heading": "Key Concepts",
-          "content": "A fraction represents part of a whole.\nThe numerator is the top number.\nThe denominator is the bottom number.\nA decimal is another way to represent a fractional value.",
-          "type": "text"
-        }
-      ],
-      "workedExamples": [
-        {
-          "id": "math-fractions-decimals-example-01",
-          "question": "Convert 1/4 to a decimal.",
+          "id": "math-w01-ex02",
+          "question": "Convert 58₁₀ to base two.",
           "solutionSteps": [
-            "Divide the numerator by the denominator.",
-            "1 ÷ 4 = 0.25."
+            "58 ÷ 2 = 29 remainder 0.",
+            "29 ÷ 2 = 14 remainder 1.",
+            "14 ÷ 2 = 7 remainder 0.",
+            "7 ÷ 2 = 3 remainder 1.",
+            "3 ÷ 2 = 1 remainder 1.",
+            "1 ÷ 2 = 0 remainder 1.",
+            "Read the remainders upwards."
           ],
-          "answer": "0.25"
+          "answer": "58₁₀ = 111010₂"
         }
       ]
     }
   ],
   "questions": [
     {
-      "id": "math-q1",
-      "topicId": "number-operations",
+      "id": "math-w01-q01",
+      "topicId": "number-bases",
       "difficulty": "easy",
-      "question": "Simplify: 8 + 4 × 3",
-      "options": ["36", "20", "24", "32"],
+      "question": "Which digits are permitted in base five?",
+      "options": [
+        "0, 1, 2, 3, 4",
+        "0, 1, 2, 3, 4, 5",
+        "1, 2, 3, 4, 5",
+        "0, 1, 2, 3, 4, 5, 6"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A base b uses digits from 0 up to b−1. Therefore base five uses 0 through 4."
+    },
+    {
+      "id": "math-w01-q02",
+      "topicId": "number-bases",
+      "difficulty": "medium",
+      "question": "What is the value of 132₄ in base ten?",
+      "options": [
+        "26",
+        "30",
+        "27",
+        "32"
+      ],
       "correctAnswer": 1,
-      "explanation": "Multiplication comes before addition. 4 × 3 = 12, then 8 + 12 = 20."
+      "explanation": "1×4² + 3×4 + 2 = 16 + 12 + 2 = 30."
     },
     {
-      "id": "math-q2",
-      "topicId": "number-operations",
+      "id": "math-w01-q03",
+      "topicId": "number-bases",
       "difficulty": "medium",
-      "question": "What is 15% of 200?",
-      "options": ["15", "20", "30", "35"],
+      "question": "Convert 19₁₀ to base three.",
+      "options": [
+        "201₃",
+        "202₃",
+        "210₃",
+        "211₃"
+      ],
+      "correctAnswer": 0,
+      "explanation": "19 = 2×9 + 0×3 + 1, so 19₁₀ = 201₃."
+    },
+    {
+      "id": "math-w01-q04",
+      "topicId": "number-bases",
+      "difficulty": "easy",
+      "question": "What is 1011₂ in base ten?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
       "correctAnswer": 2,
-      "explanation": "15% of 200 = (15 ÷ 100) × 200 = 30."
+      "explanation": "1×8 + 0×4 + 1×2 + 1×1 = 11."
     },
     {
-      "id": "math-q3",
-      "topicId": "number-operations",
-      "difficulty": "medium",
-      "question": "Evaluate 48 ÷ 6 × 2.",
-      "options": ["4", "8", "16", "24"],
+      "id": "math-w01-q05",
+      "topicId": "number-bases",
+      "difficulty": "hard",
+      "question": "Which of these is NOT a valid base-six numeral?",
+      "options": [
+        "245₆",
+        "510₆",
+        "623₆",
+        "105₆"
+      ],
       "correctAnswer": 2,
-      "explanation": "Division and multiplication have equal priority, so work from left to right: 48 ÷ 6 = 8, then 8 × 2 = 16."
-    },
-    {
-      "id": "math-q4",
-      "topicId": "fractions-decimals",
-      "difficulty": "medium",
-      "question": "Express 0.75 as a fraction in its simplest form.",
-      "options": ["1/2", "2/3", "3/4", "4/5"],
-      "correctAnswer": 2,
-      "explanation": "0.75 = 75/100. Dividing the numerator and denominator by 25 gives 3/4."
-    },
-    {
-      "id": "math-q5",
-      "topicId": "number-operations",
-      "difficulty": "medium",
-      "question": "Find the value of 7² − 5².",
-      "options": ["12", "24", "14", "49"],
-      "correctAnswer": 1,
-      "explanation": "7² − 5² = 49 − 25 = 24."
+      "explanation": "Base six permits only digits 0 to 5, so the digit 6 makes 623₆ invalid."
     }
   ]
 }

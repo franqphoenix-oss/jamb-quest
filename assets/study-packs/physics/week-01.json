@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "packId": "physics-week-01",
+  "subjectId": "physics",
+  "weekNumber": 1,
+  "title": "Measurements and Units",
+  "description": "Learn physical quantities, SI units, measuring instruments, accuracy, precision and simple measurement calculations.",
+  "version": 1,
+  "createdAt": "2026-12-04",
+  "requiredQuiz": true,
+  "lessons": [
+    {
+      "id": "physics-w01-measurements-lesson-01",
+      "title": "Physical Quantities, SI Units and Measurement",
+      "topicId": "measurements-and-units",
+      "estimatedMinutes": 35,
+      "objectives": [
+        "Distinguish fundamental and derived physical quantities.",
+        "Recall common SI base units and symbols.",
+        "Choose suitable instruments for common measurements.",
+        "Explain accuracy, precision and sources of measurement error."
+      ],
+      "sections": [
+        {
+          "id": "phys-w01-s01",
+          "heading": "Physical quantities",
+          "content": "A physical quantity is a property that can be measured and expressed as a number with a unit. Examples include length, mass, time, temperature, area and speed. A measurement without a unit is incomplete because the unit gives the scale used.",
+          "type": "text"
+        },
+        {
+          "id": "phys-w01-s02",
+          "heading": "Fundamental and derived quantities",
+          "content": "Fundamental quantities are independent quantities from which other quantities can be defined. In the SI system, the seven base quantities are length (metre, m), mass (kilogram, kg), time (second, s), electric current (ampere, A), thermodynamic temperature (kelvin, K), amount of substance (mole, mol) and luminous intensity (candela, cd). Derived quantities are formed from base quantities; for example, speed = distance/time and its SI unit is m s⁻¹.",
+          "type": "text"
+        },
+        {
+          "id": "phys-w01-s03",
+          "heading": "Measuring instruments",
+          "content": "A metre rule or tape measures ordinary lengths. A vernier caliper measures internal or external dimensions and depths more precisely than a metre rule. A micrometer screw gauge measures very small thicknesses or diameters. A stopwatch measures time, while a beam balance measures mass. Choose an instrument whose range and resolution suit the measurement.",
+          "type": "text"
+        },
+        {
+          "id": "phys-w01-s04",
+          "heading": "Accuracy, precision and errors",
+          "content": "Accuracy describes how close a measurement is to the accepted value. Precision describes how close repeated measurements are to one another. Random errors cause readings to vary unpredictably; repeating measurements and taking an average can reduce their effect. Systematic errors shift readings consistently, for example when an instrument has a zero error.",
+          "type": "text"
+        },
+        {
+          "id": "phys-w01-s05",
+          "heading": "Recording measurements",
+          "content": "Record a measurement with its unit and sensible precision. Avoid reporting more decimal places than the instrument supports. For repeated readings of the same quantity, calculate the mean by adding the readings and dividing by the number of readings.",
+          "type": "text"
+        }
+      ],
+      "workedExamples": [
+        {
+          "id": "phys-w01-ex01",
+          "question": "A student records times of 2.1 s, 2.3 s and 2.2 s. Find the mean time.",
+          "solutionSteps": [
+            "Add the readings: 2.1 + 2.3 + 2.2 = 6.6 s.",
+            "Divide by the number of readings, 3.",
+            "Mean = 6.6 ÷ 3 = 2.2 s."
+          ],
+          "answer": "2.2 s"
+        },
+        {
+          "id": "phys-w01-ex02",
+          "question": "A car travels 150 m in 10 s. Calculate its average speed.",
+          "solutionSteps": [
+            "Use speed = distance ÷ time.",
+            "Substitute: speed = 150 m ÷ 10 s.",
+            "Calculate and attach the SI unit."
+          ],
+          "answer": "15 m s⁻¹"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "phys-w01-q01",
+      "topicId": "measurements-and-units",
+      "difficulty": "easy",
+      "question": "What is the SI base unit of mass?",
+      "options": [
+        "gram (g)",
+        "kilogram (kg)",
+        "newton (N)",
+        "pound (lb)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The SI base unit of mass is the kilogram, symbol kg."
+    },
+    {
+      "id": "phys-w01-q02",
+      "topicId": "measurements-and-units",
+      "difficulty": "medium",
+      "question": "Which instrument is most suitable for measuring the diameter of a thin wire?",
+      "options": [
+        "Metre rule",
+        "Stopwatch",
+        "Micrometer screw gauge",
+        "Thermometer"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A micrometer screw gauge is designed for small thicknesses and diameters."
+    },
+    {
+      "id": "phys-w01-q03",
+      "topicId": "measurements-and-units",
+      "difficulty": "easy",
+      "question": "Which of the following is a derived quantity?",
+      "options": [
+        "Time",
+        "Length",
+        "Mass",
+        "Speed"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Speed is derived from length divided by time."
+    },
+    {
+      "id": "phys-w01-q04",
+      "topicId": "measurements-and-units",
+      "difficulty": "medium",
+      "question": "A measurement is accurate when it is:",
+      "options": [
+        "Repeated many times",
+        "Close to the accepted value",
+        "Written to many decimal places",
+        "Always a whole number"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Accuracy is closeness to the accepted or true value."
+    },
+    {
+      "id": "phys-w01-q05",
+      "topicId": "measurements-and-units",
+      "difficulty": "medium",
+      "question": "A body travels 72 m in 6 s. Its average speed is:",
+      "options": [
+        "12 m s⁻¹",
+        "18 m s⁻¹",
+        "66 m s⁻¹",
+        "432 m s⁻¹"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Average speed = distance/time = 72/6 = 12 m s⁻¹."
+    }
+  ]
+}
