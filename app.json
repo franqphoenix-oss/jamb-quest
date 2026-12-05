@@ -7,7 +7,11 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "plugins": ["expo-router", "expo-sqlite", "expo-notifications"],
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-notifications"
+    ],
     "experiments": {
       "typedRoutes": true
     },
@@ -15,6 +19,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.franqphoenix.jambquest",
       "userInterfaceStyle": "automatic",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
@@ -26,6 +31,17 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "9805a851-ff5e-4088-9638-131f4fee9c8c"
+      }
+    },
+    "owner": "franqphoenixs-team"
   }
 }

@@ -1,7 +1,7 @@
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
-import { router } from 'expo-router';
+import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { router } from "expo-router";
 
-import { useTheme } from '@/hooks/useTheme';
+import { useTheme } from "@/hooks/useTheme";
 
 export function AppHeader() {
   const { theme } = useTheme();
@@ -19,7 +19,7 @@ export function AppHeader() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Manage study packs"
-          onPress={() => router.push('/study-packs')}
+          onPress={() => router.push("/study-packs")}
           hitSlop={10}
           style={styles.notification}
         >
@@ -28,12 +28,7 @@ export function AppHeader() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Notifications"
-          onPress={() =>
-            Alert.alert(
-              'Notifications',
-              'Study reminders will be available in a later checkpoint.',
-            )
-          }
+          onPress={() => router.push("/notifications")}
           hitSlop={10}
           style={styles.notification}
         >
@@ -47,14 +42,14 @@ export function AppHeader() {
 const styles = StyleSheet.create({
   container: {
     minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     marginBottom: 20,
   },
   brand: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
   },
   logo: {
@@ -62,18 +57,18 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 19,
-    fontWeight: '800',
+    fontWeight: "800",
     letterSpacing: -0.5,
   },
   notification: {
     width: 38,
     height: 38,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   actions: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 5,
   },
 });

@@ -8,6 +8,7 @@ import type { ThemeMode } from "@/types/theme";
 import { ReminderSettingsCard } from "@/features/notifications/ReminderSettingsCard";
 
 import { styles } from "./SettingsScreen.styles";
+import { RoadmapReminderSettingsCard } from "../notifications/RoadmapReminderSettingsCard";
 
 const themeOptions: {
   value: ThemeMode;
@@ -132,6 +133,7 @@ export default function SettingsScreen() {
         </View>
 
         <ReminderSettingsCard />
+        <RoadmapReminderSettingsCard />
 
         <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
           Study Management
