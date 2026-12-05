@@ -1,4 +1,5 @@
 import type { SubjectId } from "@/types/subject";
+
 export interface BundledPackManifestEntry {
   packId: string;
   subjectId: SubjectId;
@@ -23,22 +24,18 @@ export const bundledPacks: BundledPackManifestEntry[] = [
     packId: "mathematics-week-01",
     subjectId: "mathematics",
     weekNumber: 1,
-    version: 1,
-    title: "Number Operations",
-    description: "Demonstration study content for Mathematics Week 1.",
+    version: 2,
+    title: "Number Bases",
+    description:
+      "Understand place value in different bases, convert numbers between bases, and perform basic operations.",
     requiredQuiz: true,
-    lessonCount: 2,
+    lessonCount: 1,
     questionCount: 5,
     lessonIndex: [
       {
-        id: "math-number-operations",
-        title: "Number operations",
-        topicId: "number-operations",
-      },
-      {
-        id: "math-fractions-decimals",
-        title: "Fractions and decimals",
-        topicId: "fractions-decimals",
+        id: "math-w01-number-bases-lesson-01",
+        title: "Understanding and Converting Number Bases",
+        topicId: "number-bases",
       },
     ],
     legacyQuizIds: ["math-week-1-practice"],

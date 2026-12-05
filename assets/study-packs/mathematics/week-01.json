@@ -5,7 +5,7 @@
   "weekNumber": 1,
   "title": "Number Bases",
   "description": "Understand place value in different bases, convert numbers between bases, and perform basic operations.",
-  "version": 1,
+  "version": 2,
   "createdAt": "2026-12-04",
   "requiredQuiz": true,
   "lessons": [

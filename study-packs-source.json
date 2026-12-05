@@ -7,7 +7,7 @@
       "weekNumber": 1,
       "title": "Number Bases",
       "description": "Understand place value in different bases, convert numbers between bases, and perform basic operations.",
-      "version": 1,
+      "version": 2,
       "createdAt": "2026-12-04",
       "requiredQuiz": true,
       "lessons": [
@@ -108,12 +108,7 @@
           "topicId": "number-bases",
           "difficulty": "medium",
           "question": "What is the value of 132₄ in base ten?",
-          "options": [
-            "26",
-            "30",
-            "27",
-            "32"
-          ],
+          "options": ["26", "30", "27", "32"],
           "correctAnswer": 1,
           "explanation": "1×4² + 3×4 + 2 = 16 + 12 + 2 = 30."
         },
@@ -122,12 +117,7 @@
           "topicId": "number-bases",
           "difficulty": "medium",
           "question": "Convert 19₁₀ to base three.",
-          "options": [
-            "201₃",
-            "202₃",
-            "210₃",
-            "211₃"
-          ],
+          "options": ["201₃", "202₃", "210₃", "211₃"],
           "correctAnswer": 0,
           "explanation": "19 = 2×9 + 0×3 + 1, so 19₁₀ = 201₃."
         },
@@ -136,12 +126,7 @@
           "topicId": "number-bases",
           "difficulty": "easy",
           "question": "What is 1011₂ in base ten?",
-          "options": [
-            "9",
-            "10",
-            "11",
-            "12"
-          ],
+          "options": ["9", "10", "11", "12"],
           "correctAnswer": 2,
           "explanation": "1×8 + 0×4 + 1×2 + 1×1 = 11."
         },
@@ -150,12 +135,7 @@
           "topicId": "number-bases",
           "difficulty": "hard",
           "question": "Which of these is NOT a valid base-six numeral?",
-          "options": [
-            "245₆",
-            "510₆",
-            "623₆",
-            "105₆"
-          ],
+          "options": ["245₆", "510₆", "623₆", "105₆"],
           "correctAnswer": 2,
           "explanation": "Base six permits only digits 0 to 5, so the digit 6 makes 623₆ invalid."
         }
@@ -245,12 +225,7 @@
           "topicId": "measurements-and-units",
           "difficulty": "easy",
           "question": "What is the SI base unit of mass?",
-          "options": [
-            "gram (g)",
-            "kilogram (kg)",
-            "newton (N)",
-            "pound (lb)"
-          ],
+          "options": ["gram (g)", "kilogram (kg)", "newton (N)", "pound (lb)"],
           "correctAnswer": 1,
           "explanation": "The SI base unit of mass is the kilogram, symbol kg."
         },
@@ -273,12 +248,7 @@
           "topicId": "measurements-and-units",
           "difficulty": "easy",
           "question": "Which of the following is a derived quantity?",
-          "options": [
-            "Time",
-            "Length",
-            "Mass",
-            "Speed"
-          ],
+          "options": ["Time", "Length", "Mass", "Speed"],
           "correctAnswer": 3,
           "explanation": "Speed is derived from length divided by time."
         },
@@ -301,12 +271,7 @@
           "topicId": "measurements-and-units",
           "difficulty": "medium",
           "question": "A body travels 72 m in 6 s. Its average speed is:",
-          "options": [
-            "12 m s⁻¹",
-            "18 m s⁻¹",
-            "66 m s⁻¹",
-            "432 m s⁻¹"
-          ],
+          "options": ["12 m s⁻¹", "18 m s⁻¹", "66 m s⁻¹", "432 m s⁻¹"],
           "correctAnswer": 0,
           "explanation": "Average speed = distance/time = 72/6 = 12 m s⁻¹."
         }
@@ -573,12 +538,7 @@
           "topicId": "comprehension-and-summary",
           "difficulty": "medium",
           "question": "A conclusion drawn from clues in a passage, rather than stated directly, is called:",
-          "options": [
-            "An inference",
-            "A quotation",
-            "A title",
-            "A repetition"
-          ],
+          "options": ["An inference", "A quotation", "A title", "A repetition"],
           "correctAnswer": 0,
           "explanation": "An inference is a conclusion supported by evidence or clues in the text."
         },
