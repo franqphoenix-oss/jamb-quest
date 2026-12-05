@@ -5,6 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useTheme } from "@/hooks/useTheme";
 import type { ThemeMode } from "@/types/theme";
+import { ReminderSettingsCard } from "@/features/notifications/ReminderSettingsCard";
 
 import { styles } from "./SettingsScreen.styles";
 
@@ -129,6 +130,8 @@ export default function SettingsScreen() {
             })}
           </View>
         </View>
+
+        <ReminderSettingsCard />
 
         <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>
           Study Management

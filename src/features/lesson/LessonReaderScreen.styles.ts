@@ -25,6 +25,11 @@ export const styles = StyleSheet.create({
     fontSize: 23,
     paddingHorizontal: 5,
   },
+  headerProgress: {
+    fontSize: 12,
+    fontWeight: "800",
+    fontVariant: ["tabular-nums"],
+  },
   content: {
     padding: 19,
     paddingBottom: 32,

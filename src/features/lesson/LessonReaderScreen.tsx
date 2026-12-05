@@ -31,12 +31,8 @@ export default function LessonReaderScreen({
   weekNumber,
 }: LessonReaderScreenProps) {
   const { theme, colorScheme } = useTheme();
-  const {
-    isReady,
-    isLessonCompleted,
-    recordLessonCompletion,
-    getWeekStatus,
-  } = useProgress();
+  const { isReady, isLessonCompleted, recordLessonCompletion, getWeekStatus } =
+    useProgress();
   const scrollRef = useRef<ScrollViewInstance>(null);
 
   const [lessonIndex, setLessonIndex] = useState(0);
@@ -44,10 +40,11 @@ export default function LessonReaderScreen({
   const [bookmarkSaving, setBookmarkSaving] = useState(false);
 
   const subject = getSubjectById(subjectId);
-  const { pack, isLoading: isPackLoading, error: packError } = useStudyPack(
-    isReady && subject ? subject.id : null,
-    weekNumber,
-  );
+  const {
+    pack,
+    isLoading: isPackLoading,
+    error: packError,
+  } = useStudyPack(isReady && subject ? subject.id : null, weekNumber);
   const lessons = pack?.lessons ?? [];
   const lesson = lessons[lessonIndex];
   const lessonCompleted =
@@ -186,9 +183,9 @@ export default function LessonReaderScreen({
                 ? "Loading available study materials..."
                 : packError
                   ? `Unable to load study materials: ${packError.message}`
-                : !weekHasContent
-                  ? `Lessons and quiz materials for ${subject.name}, Week ${weekNumber}, are not available yet.`
-                  : "Complete the current available week before continuing."}
+                  : !weekHasContent
+                    ? `Lessons and quiz materials for ${subject.name}, Week ${weekNumber}, are not available yet.`
+                    : "Complete the current available week before continuing."}
             </Text>
             <Pressable
               accessibilityRole="button"
@@ -235,6 +232,18 @@ export default function LessonReaderScreen({
         >
           Week {weekNumber} · {subject.name}
         </Text>
+
+        {lesson && (
+          <Text
+            accessibilityLabel={`Lesson ${lessonIndex + 1} of ${lessons.length}`}
+            style={[
+              styles.headerProgress,
+              { color: theme.colors.textSecondary },
+            ]}
+          >
+            {lessonIndex + 1}/{lessons.length}
+          </Text>
+        )}
 
         <Pressable
           accessibilityRole="button"
@@ -449,9 +458,7 @@ export default function LessonReaderScreen({
                     fontSize: 13,
                   }}
                 >
-                  {lessonCompleted
-                    ? "✓ Lesson Completed"
-                    : "Mark as Completed"}
+                  {lessonCompleted ? "✓ Lesson Completed" : "Mark as Completed"}
                 </Text>
               </Pressable>
             )}
