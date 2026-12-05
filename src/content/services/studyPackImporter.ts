@@ -1,12 +1,11 @@
-import * as DocumentPicker from "expo-document-picker";
 import { Directory, File, Paths } from "expo-file-system";
 
 import {
   getPackRecord,
   getLatestPackVersion,
   installImportedPack,
-  recordImportResult,
 } from "@/database/repositories/packRepository";
+
 import { validateStudyPack } from "@/content/validation/validateStudyPack";
 import type { StudyPack } from "@/content/types/studyPack";
 
@@ -18,70 +17,63 @@ export type StudyPackImportResult =
   | { status: "duplicate"; pack: StudyPack }
   | { status: "installed"; packId: string; version: number };
 
-async function copyAndValidatePack(
-  asset: DocumentPicker.DocumentPickerAsset,
-): Promise<{ rawContent: string; pack: StudyPack }> {
-  if (asset.size !== undefined && asset.size > MAX_PACK_SIZE_BYTES) {
+async function pickAndValidatePack(): Promise<{
+  rawContent: string;
+  pack: StudyPack;
+} | null> {
+  const selection = await File.pickFileAsync({
+    mimeTypes: ["application/json"],
+    multipleFiles: false,
+  });
+
+  if (selection.canceled) {
+    return null;
+  }
+
+  const sourceFile = selection.result;
+
+  if (sourceFile.size > MAX_PACK_SIZE_BYTES) {
     throw new Error("Study pack files must be 5 MB or smaller.");
   }
 
-  const sourceFile = new File(asset.uri);
-  const cacheCopy = new File(
-    Paths.cache,
-    `study-pack-import-${Date.now()}-${Math.random()
-      .toString(36)
-      .slice(2)}.json`,
-  );
+  const rawContent = await sourceFile.text();
+
+  if (new TextEncoder().encode(rawContent).byteLength > MAX_PACK_SIZE_BYTES) {
+    throw new Error("Study pack files must be 5 MB or smaller.");
+  }
+
+  let parsed: unknown;
 
   try {
-    await sourceFile.copy(cacheCopy);
-    const size = asset.size ?? cacheCopy.size;
-    if (size === null || size === undefined || size > MAX_PACK_SIZE_BYTES) {
-      throw new Error("Study pack files must be 5 MB or smaller.");
-    }
-
-    const rawContent = await cacheCopy.text();
-    if (new TextEncoder().encode(rawContent).byteLength > MAX_PACK_SIZE_BYTES) {
-      throw new Error("Study pack files must be 5 MB or smaller.");
-    }
-
-    const parsed: unknown = JSON.parse(rawContent);
-    return { rawContent, pack: validateStudyPack(parsed) };
-  } finally {
-    if (cacheCopy.exists) {
-      cacheCopy.delete();
-    }
+    parsed = JSON.parse(rawContent);
+  } catch {
+    throw new Error("The selected file is not valid JSON.");
   }
+
+  const pack = validateStudyPack(parsed);
+
+  return { rawContent, pack };
 }
 
 export async function importStudyPack(): Promise<StudyPackImportResult> {
-  const selection = await DocumentPicker.getDocumentAsync({
-    type: "application/json",
-    copyToCacheDirectory: true,
-    multiple: false,
-  });
-  if (selection.canceled) {
+  const selectedPack = await pickAndValidatePack();
+
+  if (!selectedPack) {
     return { status: "cancelled" };
   }
 
-  const asset = selection.assets[0];
-  if (!asset) {
-    throw new Error("No study pack file was selected.");
-  }
+  const { rawContent, pack } = selectedPack;
 
-  const { rawContent, pack } = await copyAndValidatePack(asset);
-  const existing = await getPackRecord(pack.packId, pack.version);
-  if (existing) {
-    await recordImportResult(
-      pack.packId,
-      pack.version,
-      "duplicate",
-      "The same pack ID and version are already installed.",
-    );
+  // Prevent importing the exact same pack version twice.
+  const existingPack = await getPackRecord(pack.packId, pack.version);
+
+  if (existingPack) {
     return { status: "duplicate", pack };
   }
 
+  // Prevent replacing a newer installed version with an older one.
   const latestVersion = await getLatestPackVersion(pack.packId);
+
   if (latestVersion !== null && pack.version < latestVersion) {
     throw new Error(
       `Pack ${pack.packId} version ${pack.version} is older than installed version ${latestVersion}.`,
@@ -89,19 +81,25 @@ export async function importStudyPack(): Promise<StudyPackImportResult> {
   }
 
   const directory = new Directory(Paths.document, IMPORT_DIRECTORY_NAME);
+
   if (!directory.exists) {
-    directory.create({ idempotent: true, intermediates: true });
+    directory.create({
+      idempotent: true,
+      intermediates: true,
+    });
   }
 
   const storedFile = new File(
     directory,
     `${pack.packId}-v${pack.version}.json`,
   );
+
   if (storedFile.exists) {
     storedFile.delete();
   }
 
   storedFile.create();
+
   try {
     await storedFile.write(rawContent);
     await installImportedPack(pack, storedFile.uri);
@@ -110,9 +108,13 @@ export async function importStudyPack(): Promise<StudyPackImportResult> {
       try {
         storedFile.delete();
       } catch (cleanupError) {
-        console.error("Unable to clean up failed study-pack import:", cleanupError);
+        console.error(
+          "Unable to clean up failed study-pack import:",
+          cleanupError,
+        );
       }
     }
+
     throw error;
   }
 
