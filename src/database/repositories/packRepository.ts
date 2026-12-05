@@ -138,8 +138,11 @@ async function ensureVersionNotDowngraded(
     "SELECT MAX(version) AS version FROM study_packs WHERE pack_id = ?",
     [definition.packId],
   );
-  if (highest?.version !== null && highest?.version !== undefined &&
-      definition.version < highest.version) {
+  if (
+    highest?.version !== null &&
+    highest?.version !== undefined &&
+    definition.version < highest.version
+  ) {
     throw new Error(
       `Pack ${definition.packId} version ${definition.version} is older than installed version ${highest.version}.`,
     );
@@ -286,6 +289,90 @@ export async function installImportedPack(
   });
 }
 
+export interface ImportedPackBatchResult {
+  installed: PackRecord[];
+  duplicates: Array<{
+    packId: string;
+    version: number;
+  }>;
+}
+
+export async function installImportedPacks(
+  entries: Array<{
+    pack: StudyPack;
+    storagePath: string;
+  }>,
+): Promise<ImportedPackBatchResult> {
+  if (entries.length === 0) {
+    throw new Error("No new study packs were provided for installation.");
+  }
+
+  return withWriteTransaction(async (transaction) => {
+    const installed: PackRecord[] = [];
+    const duplicates: ImportedPackBatchResult["duplicates"] = [];
+
+    for (const entry of entries) {
+      const definition = definitionFromStudyPack(
+        entry.pack,
+        entry.storagePath,
+        "imported",
+      );
+
+      const existing = await transaction.getFirstAsync<PackRow>(
+        `SELECT ${packRowColumns()} FROM study_packs
+          WHERE pack_id = ? AND version = ?`,
+        [definition.packId, definition.version],
+      );
+
+      if (existing) {
+        duplicates.push({
+          packId: definition.packId,
+          version: definition.version,
+        });
+        continue;
+      }
+
+      await ensureVersionNotDowngraded(transaction, definition);
+
+      const active = await activePackExists(
+        transaction,
+        definition.subjectId,
+        definition.weekNumber,
+      );
+
+      await insertPack(transaction, definition, !active);
+
+      await transaction.runAsync(
+        `INSERT INTO import_history (
+          import_id, pack_id, pack_version, result, detail, created_at
+        ) VALUES (?, ?, ?, 'installed', NULL, ?)`,
+        [
+          `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          definition.packId,
+          definition.version,
+          new Date().toISOString(),
+        ],
+      );
+
+      const row = await transaction.getFirstAsync<PackRow>(
+        `SELECT ${packRowColumns()} FROM study_packs
+          WHERE pack_id = ? AND version = ?`,
+        [definition.packId, definition.version],
+      );
+
+      if (!row) {
+        throw new Error(
+          `Pack ${definition.packId} could not be read after installation.`,
+        );
+      }
+
+      installed.push(mapPackRow(row));
+    }
+
+    return { installed, duplicates };
+  });
+}
+
 export async function getInstalledPacks(): Promise<PackRecord[]> {
   const database = await getDatabase();
   const rows = await database.getAllAsync<PackRow>(
@@ -343,7 +430,9 @@ export async function activatePackVersion(
       [packId, version],
     );
     if (!target) {
-      throw new Error(`Study pack ${packId} version ${version} is not installed.`);
+      throw new Error(
+        `Study pack ${packId} version ${version} is not installed.`,
+      );
     }
 
     await transaction.runAsync(
@@ -379,7 +468,9 @@ export async function removeImportedPack(
       [packId, version],
     );
     if (!target) {
-      throw new Error(`Study pack ${packId} version ${version} is not installed.`);
+      throw new Error(
+        `Study pack ${packId} version ${version} is not installed.`,
+      );
     }
     if (target.source !== "imported") {
       throw new Error("Bundled study packs cannot be removed.");
@@ -423,7 +514,9 @@ export async function recordImportResult(
 export async function getPackLessonIndex(
   packId: string,
   version: number,
-): Promise<Array<{ id: string; title: string; topicId: string; sortOrder: number }>> {
+): Promise<
+  Array<{ id: string; title: string; topicId: string; sortOrder: number }>
+> {
   const database = await getDatabase();
   const rows = await database.getAllAsync<{
     lesson_id: string;

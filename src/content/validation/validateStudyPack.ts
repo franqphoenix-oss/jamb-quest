@@ -74,7 +74,9 @@ function requireString(
 function requireId(value: unknown, path: string): string {
   const id = requireString(value, path, 128);
   if (!/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(id)) {
-    throw new StudyPackValidationError(`${path} contains unsupported characters.`);
+    throw new StudyPackValidationError(
+      `${path} contains unsupported characters.`,
+    );
   }
   return id;
 }
@@ -94,9 +96,7 @@ function requireStringArray(
     );
   }
 
-  return value.map((item, index) =>
-    requireString(item, `${path}[${index}]`),
-  );
+  return value.map((item, index) => requireString(item, `${path}[${index}]`));
 }
 
 function requireUnique(values: string[], path: string) {
@@ -126,7 +126,9 @@ function validateStructuredValue(
 
   if (typeof value === "number") {
     if (!Number.isFinite(value)) {
-      throw new StudyPackValidationError(`${path} must contain finite numbers.`);
+      throw new StudyPackValidationError(
+        `${path} must contain finite numbers.`,
+      );
     }
     return value;
   }
@@ -306,10 +308,7 @@ function validateLesson(value: unknown, path: string): StudyPackLesson {
   };
 }
 
-function validateQuestion(
-  value: unknown,
-  path: string,
-): StudyPackQuestion {
+function validateQuestion(value: unknown, path: string): StudyPackQuestion {
   const object = requireRecord(value, path);
   requireExactKeys(
     object,
@@ -348,7 +347,10 @@ function validateQuestion(
     requireString(option, `${path}.options[${index}]`, 5_000),
   );
 
-  if (new Set(options.map((option) => option.trim().toLocaleLowerCase())).size !== options.length) {
+  if (
+    new Set(options.map((option) => option.trim().toLocaleLowerCase())).size !==
+    options.length
+  ) {
     throw new StudyPackValidationError(`${path}.options contains duplicates.`);
   }
 
@@ -409,10 +411,7 @@ export function validateStudyPack(value: unknown): StudyPack {
     );
   }
 
-  if (
-    typeof object.subjectId !== "string" ||
-    !isSubjectId(object.subjectId)
-  ) {
+  if (typeof object.subjectId !== "string" || !isSubjectId(object.subjectId)) {
     throw new StudyPackValidationError(
       "pack.subjectId must be one of mathematics, physics, chemistry or english.",
     );
@@ -454,9 +453,7 @@ export function validateStudyPack(value: unknown): StudyPack {
   }
 
   if (typeof object.requiredQuiz !== "boolean") {
-    throw new StudyPackValidationError(
-      "pack.requiredQuiz must be a boolean.",
-    );
+    throw new StudyPackValidationError("pack.requiredQuiz must be a boolean.");
   }
 
   if (
@@ -520,4 +517,58 @@ export function validateStudyPack(value: unknown): StudyPack {
     lessons,
     questions,
   };
+}
+
+const MAX_COLLECTION_PACKS = 64;
+
+export function validateStudyPackCollection(value: unknown): StudyPack[] {
+  const collection = requireRecord(value, "collection");
+
+  requireExactKeys(collection, ["packs"], [], "collection");
+
+  if (
+    !Array.isArray(collection.packs) ||
+    collection.packs.length < 1 ||
+    collection.packs.length > MAX_COLLECTION_PACKS
+  ) {
+    throw new StudyPackValidationError(
+      `collection.packs must contain between 1 and ${MAX_COLLECTION_PACKS} study packs.`,
+    );
+  }
+
+  const packs = collection.packs.map((pack, index) => {
+    try {
+      return validateStudyPack(pack);
+    } catch (error) {
+      if (error instanceof Error) {
+        throw new StudyPackValidationError(`packs[${index}]: ${error.message}`);
+      }
+      throw error;
+    }
+  });
+
+  const packIds = new Set<string>();
+  const subjectWeeks = new Set<string>();
+
+  for (const pack of packs) {
+    if (packIds.has(pack.packId)) {
+      throw new StudyPackValidationError(
+        `Duplicate packId in collection: ${pack.packId}.`,
+      );
+    }
+
+    packIds.add(pack.packId);
+
+    const subjectWeek = `${pack.subjectId}:week-${pack.weekNumber}`;
+
+    if (subjectWeeks.has(subjectWeek)) {
+      throw new StudyPackValidationError(
+        `Multiple packs target ${pack.subjectId}, week ${pack.weekNumber}.`,
+      );
+    }
+
+    subjectWeeks.add(subjectWeek);
+  }
+
+  return packs;
 }

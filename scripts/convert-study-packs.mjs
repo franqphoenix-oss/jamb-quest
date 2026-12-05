@@ -80,6 +80,8 @@ function validatePack(pack, index) {
     label,
   );
 
+  requireString(pack.packId, `${label}.packId`);
+
   if (pack.schemaVersion !== 1) fail(`${label}: schemaVersion must be 1.`);
   if (!/^[a-z0-9._-]+$/.test(pack.packId)) fail(`${label}: invalid packId.`);
   if (!SUBJECTS.includes(pack.subjectId)) fail(`${label}: invalid subjectId.`);
@@ -280,41 +282,205 @@ function validatePack(pack, index) {
   return pack;
 }
 
-function main() {
-  if (!fs.existsSync(INPUT)) {
-    fail(`Input file not found: ${INPUT}`);
+function stableStringify(value) {
+  if (Array.isArray(value)) {
+    return `[${value.map(stableStringify).join(",")}]`;
   }
 
-  const source = JSON.parse(fs.readFileSync(INPUT, "utf8"));
+  if (isObject(value)) {
+    const entries = Object.keys(value)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`);
+
+    return `{${entries.join(",")}}`;
+  }
+
+  return JSON.stringify(value);
+}
+
+function main() {
+  let sourceText;
+
+  try {
+    sourceText = fs.readFileSync(INPUT, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") {
+      fail(`Input file not found: ${INPUT}`);
+    }
+    throw error;
+  }
+
+  let source;
+
+  try {
+    source = JSON.parse(sourceText);
+  } catch {
+    fail("Source file contains invalid JSON.");
+  }
 
   if (!isObject(source) || !Array.isArray(source.packs)) {
     fail('Source file must contain a top-level "packs" array.');
   }
 
-  if (source.packs.length === 0) fail("No packs found in source file.");
+  if (Object.keys(source).some((key) => key !== "packs")) {
+    fail('Source file may only contain the "packs" field.');
+  }
 
-  const seen = new Set();
+  if (source.packs.length === 0) {
+    fail("No packs found in source file.");
+  }
 
+  const seenPackIds = new Set();
+  const seenSubjectWeeks = new Set();
+  const plans = [];
+
+  // PHASE 1: Validate every pack and check existing versions.
   for (let i = 0; i < source.packs.length; i++) {
     const pack = validatePack(source.packs[i], i);
-    const key = `${pack.subjectId}-week-${pack.weekNumber}`;
 
-    if (seen.has(key)) fail(`Duplicate subject/week pack: ${key}`);
-    seen.add(key);
+    if (seenPackIds.has(pack.packId)) {
+      fail(`Duplicate packId: ${pack.packId}`);
+    }
+
+    seenPackIds.add(pack.packId);
+
+    const subjectWeek = `${pack.subjectId}-week-${pack.weekNumber}`;
+
+    if (seenSubjectWeeks.has(subjectWeek)) {
+      fail(`Duplicate subject/week pack: ${subjectWeek}`);
+    }
+
+    seenSubjectWeeks.add(subjectWeek);
 
     const week = String(pack.weekNumber).padStart(2, "0");
     const folder = path.join(OUTPUT, pack.subjectId);
     const destination = path.join(folder, `week-${week}.json`);
 
-    fs.mkdirSync(folder, { recursive: true });
-    fs.writeFileSync(destination, `${JSON.stringify(pack, null, 2)}\n`, "utf8");
+    let existing = null;
+
+    try {
+      existing = JSON.parse(fs.readFileSync(destination, "utf8"));
+    } catch (error) {
+      if (error.code !== "ENOENT") {
+        fail(
+          `Could not read existing pack at ${destination}: ${error.message}`,
+        );
+      }
+    }
+
+    let action = "created";
+
+    if (existing !== null) {
+      if (
+        !isObject(existing) ||
+        !Number.isInteger(existing.version) ||
+        existing.version < 1
+      ) {
+        fail(`Existing pack is invalid: ${destination}`);
+      }
+
+      if (existing.packId !== pack.packId) {
+        fail(
+          `Pack identity conflict at ${destination}: ` +
+            `found ${existing.packId}, expected ${pack.packId}.`,
+        );
+      }
+
+      if (existing.version > pack.version) {
+        fail(
+          `Version downgrade blocked for ${pack.packId}: ` +
+            `existing v${existing.version}, incoming v${pack.version}.`,
+        );
+      }
+
+      if (existing.version === pack.version) {
+        if (stableStringify(existing) !== stableStringify(pack)) {
+          fail(
+            `Version conflict for ${pack.packId}: ` +
+              `version ${pack.version} already exists with different content. ` +
+              "Increase the pack version before updating it.",
+          );
+        }
+
+        action = "unchanged";
+      } else {
+        action = "updated";
+      }
+    }
+
+    plans.push({
+      pack,
+      folder,
+      destination,
+      action,
+    });
+  }
+
+  // PHASE 2: Prepare all changed files before replacing any destination.
+  const stagedFiles = [];
+
+  try {
+    for (const plan of plans) {
+      if (plan.action === "unchanged") continue;
+
+      fs.mkdirSync(plan.folder, { recursive: true });
+
+      const temporaryPath = `${plan.destination}.tmp-${process.pid}`;
+
+      fs.writeFileSync(
+        temporaryPath,
+        `${JSON.stringify(plan.pack, null, 2)}\n`,
+        "utf8",
+      );
+
+      stagedFiles.push({
+        temporaryPath,
+        destination: plan.destination,
+      });
+    }
+
+    // PHASE 3: Move prepared files into their final locations.
+    for (const file of stagedFiles) {
+      fs.renameSync(file.temporaryPath, file.destination);
+    }
+  } catch (error) {
+    for (const file of stagedFiles) {
+      try {
+        if (fs.existsSync(file.temporaryPath)) {
+          fs.unlinkSync(file.temporaryPath);
+        }
+      } catch {
+        // Preserve the original conversion error.
+      }
+    }
+
+    throw error;
+  }
+
+  // PHASE 4: Report results.
+  const counts = {
+    created: 0,
+    updated: 0,
+    unchanged: 0,
+  };
+
+  for (const plan of plans) {
+    counts[plan.action]++;
+
+    const week = String(plan.pack.weekNumber).padStart(2, "0");
 
     console.log(
-      `Created: assets/study-packs/${pack.subjectId}/week-${week}.json`,
+      `${plan.action.toUpperCase()}: ` +
+        `assets/study-packs/${plan.pack.subjectId}/week-${week}.json ` +
+        `(v${plan.pack.version})`,
     );
   }
 
-  console.log(`\nSuccessfully converted ${source.packs.length} study pack(s).`);
+  console.log("\nConversion complete.");
+  console.log(`Total packs: ${plans.length}`);
+  console.log(`Created: ${counts.created}`);
+  console.log(`Updated: ${counts.updated}`);
+  console.log(`Unchanged: ${counts.unchanged}`);
 }
 
 try {

@@ -3,10 +3,14 @@ import { Directory, File, Paths } from "expo-file-system";
 import {
   getPackRecord,
   getLatestPackVersion,
-  installImportedPack,
+  installImportedPacks,
 } from "@/database/repositories/packRepository";
 
-import { validateStudyPack } from "@/content/validation/validateStudyPack";
+import {
+  validateStudyPack,
+  validateStudyPackCollection,
+} from "@/content/validation/validateStudyPack";
+
 import type { StudyPack } from "@/content/types/studyPack";
 
 const MAX_PACK_SIZE_BYTES = 5 * 1024 * 1024;
@@ -15,12 +19,19 @@ const IMPORT_DIRECTORY_NAME = "study-packs";
 export type StudyPackImportResult =
   | { status: "cancelled" }
   | { status: "duplicate"; pack: StudyPack }
-  | { status: "installed"; packId: string; version: number };
+  | { status: "installed"; packId: string; version: number }
+  | {
+      status: "collection-installed";
+      installedCount: number;
+      duplicateCount: number;
+    };
 
-async function pickAndValidatePack(): Promise<{
-  rawContent: string;
-  pack: StudyPack;
-} | null> {
+interface SelectedPacks {
+  packs: StudyPack[];
+  isCollection: boolean;
+}
+
+async function pickAndValidatePacks(): Promise<SelectedPacks | null> {
   const selection = await File.pickFileAsync({
     mimeTypes: ["application/json"],
     multipleFiles: false,
@@ -50,34 +61,78 @@ async function pickAndValidatePack(): Promise<{
     throw new Error("The selected file is not valid JSON.");
   }
 
-  const pack = validateStudyPack(parsed);
+  const isCollection =
+    typeof parsed === "object" &&
+    parsed !== null &&
+    !Array.isArray(parsed) &&
+    "packs" in parsed;
 
-  return { rawContent, pack };
+  const packs = isCollection
+    ? validateStudyPackCollection(parsed)
+    : [validateStudyPack(parsed)];
+
+  return { packs, isCollection };
+}
+
+function removeStoredFiles(files: File[]) {
+  for (const file of files) {
+    if (!file.exists) {
+      continue;
+    }
+
+    try {
+      file.delete();
+    } catch (error) {
+      console.error("Unable to clean up study-pack file:", error);
+    }
+  }
 }
 
 export async function importStudyPack(): Promise<StudyPackImportResult> {
-  const selectedPack = await pickAndValidatePack();
+  const selected = await pickAndValidatePacks();
 
-  if (!selectedPack) {
+  if (!selected) {
     return { status: "cancelled" };
   }
 
-  const { rawContent, pack } = selectedPack;
+  const { packs, isCollection } = selected;
 
-  // Prevent importing the exact same pack version twice.
-  const existingPack = await getPackRecord(pack.packId, pack.version);
+  const duplicates: StudyPack[] = [];
+  const packsToInstall: StudyPack[] = [];
 
-  if (existingPack) {
-    return { status: "duplicate", pack };
+  // Check every pack before writing files or installing anything.
+  for (const pack of packs) {
+    const existing = await getPackRecord(pack.packId, pack.version);
+
+    if (existing) {
+      duplicates.push(pack);
+      continue;
+    }
+
+    const latestVersion = await getLatestPackVersion(pack.packId);
+
+    if (latestVersion !== null && pack.version < latestVersion) {
+      throw new Error(
+        `Pack ${pack.packId} version ${pack.version} is older than installed version ${latestVersion}.`,
+      );
+    }
+
+    packsToInstall.push(pack);
   }
 
-  // Prevent replacing a newer installed version with an older one.
-  const latestVersion = await getLatestPackVersion(pack.packId);
+  if (!isCollection && duplicates.length > 0) {
+    return {
+      status: "duplicate",
+      pack: duplicates[0],
+    };
+  }
 
-  if (latestVersion !== null && pack.version < latestVersion) {
-    throw new Error(
-      `Pack ${pack.packId} version ${pack.version} is older than installed version ${latestVersion}.`,
-    );
+  if (packsToInstall.length === 0) {
+    return {
+      status: "collection-installed",
+      installedCount: 0,
+      duplicateCount: duplicates.length,
+    };
   }
 
   const directory = new Directory(Paths.document, IMPORT_DIRECTORY_NAME);
@@ -89,38 +144,80 @@ export async function importStudyPack(): Promise<StudyPackImportResult> {
     });
   }
 
-  const storedFile = new File(
-    directory,
-    `${pack.packId}-v${pack.version}.json`,
-  );
-
-  if (storedFile.exists) {
-    storedFile.delete();
-  }
-
-  storedFile.create();
+  const createdFiles: File[] = [];
+  const entries: Array<{
+    pack: StudyPack;
+    storagePath: string;
+    file: File;
+  }> = [];
 
   try {
-    await storedFile.write(rawContent);
-    await installImportedPack(pack, storedFile.uri);
-  } catch (error) {
-    if (storedFile.exists) {
-      try {
-        storedFile.delete();
-      } catch (cleanupError) {
-        console.error(
-          "Unable to clean up failed study-pack import:",
-          cleanupError,
-        );
-      }
+    for (let index = 0; index < packsToInstall.length; index += 1) {
+      const pack = packsToInstall[index];
+
+      // Unique filenames prevent accidental overwriting of existing pack files.
+      const storedFile = new File(
+        directory,
+        `${pack.packId}-v${pack.version}-${Date.now()}-${index}.json`,
+      );
+
+      storedFile.create();
+      createdFiles.push(storedFile);
+
+      await storedFile.write(JSON.stringify(pack));
+
+      entries.push({
+        pack,
+        storagePath: storedFile.uri,
+        file: storedFile,
+      });
     }
 
+    const result = await installImportedPacks(
+      entries.map(({ pack, storagePath }) => ({
+        pack,
+        storagePath,
+      })),
+    );
+
+    // A duplicate discovered inside the transaction may have been added
+    // after the initial preflight check. Its newly-created file is unnecessary.
+    const duplicateKeys = new Set(
+      result.duplicates.map((item) => `${item.packId}@${item.version}`),
+    );
+
+    removeStoredFiles(
+      entries
+        .filter(({ pack }) =>
+          duplicateKeys.has(`${pack.packId}@${pack.version}`),
+        )
+        .map(({ file }) => file),
+    );
+
+    if (!isCollection) {
+      const installed = result.installed[0];
+
+      if (!installed) {
+        return {
+          status: "duplicate",
+          pack: packsToInstall[0],
+        };
+      }
+
+      return {
+        status: "installed",
+        packId: installed.packId,
+        version: installed.version,
+      };
+    }
+
+    return {
+      status: "collection-installed",
+      installedCount: result.installed.length,
+      duplicateCount: duplicates.length + result.duplicates.length,
+    };
+  } catch (error) {
+    removeStoredFiles(createdFiles);
     throw error;
   }
-
-  return {
-    status: "installed",
-    packId: pack.packId,
-    version: pack.version,
-  };
 }

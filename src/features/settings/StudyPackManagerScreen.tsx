@@ -49,17 +49,29 @@ export default function StudyPackManagerScreen() {
       }
       await refresh();
       await loadPacks();
-      Alert.alert(
-        result.status === "duplicate" ? "Already installed" : "Pack imported",
-        result.status === "duplicate"
-          ? `${result.pack.title} version ${result.pack.version} is already installed.`
-          : `${result.packId} version ${result.version} is now installed.`,
-      );
+      if (result.status === "duplicate") {
+        Alert.alert(
+          "Already installed",
+          `${result.pack.title} version ${result.pack.version} is already installed.`,
+        );
+      } else if (result.status === "installed") {
+        Alert.alert(
+          "Pack imported",
+          `${result.packId} version ${result.version} is now installed.`,
+        );
+      } else {
+        Alert.alert(
+          "Study packs processed",
+          `${result.installedCount} pack(s) installed.\n${result.duplicateCount} already installed.`,
+        );
+      }
     } catch (error) {
       console.error("Unable to import study pack:", error);
       Alert.alert(
         "Study pack import failed",
-        error instanceof Error ? error.message : "The file could not be imported.",
+        error instanceof Error
+          ? error.message
+          : "The file could not be imported.",
       );
     } finally {
       setBusyAction(null);
@@ -264,8 +276,8 @@ export default function StudyPackManagerScreen() {
                     marginTop: 5,
                   }}
                 >
-                  {pack.subjectId} · Week {pack.weekNumber} ·{" "}
-                  {pack.lessonCount} lessons · {pack.questionCount} questions
+                  {pack.subjectId} · Week {pack.weekNumber} · {pack.lessonCount}{" "}
+                  lessons · {pack.questionCount} questions
                 </Text>
                 <Text
                   style={{
@@ -274,7 +286,9 @@ export default function StudyPackManagerScreen() {
                     marginTop: 4,
                   }}
                 >
-                  {pack.source === "bundled" ? "Included pack" : "Imported pack"}
+                  {pack.source === "bundled"
+                    ? "Included pack"
+                    : "Imported pack"}
                   {pack.isActive ? ` · Version ${pack.version}` : ""}
                 </Text>
 
