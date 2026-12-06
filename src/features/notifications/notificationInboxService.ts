@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
+import { DeviceEventEmitter } from "react-native";
 
 import type {
   NotificationInboxItem,
@@ -8,6 +9,9 @@ import type {
 
 const INBOX_STORAGE_KEY = "@jamb-quest/notification-inbox";
 const MAX_INBOX_ITEMS = 50;
+
+export const NOTIFICATION_INBOX_UPDATED_EVENT =
+  "jamb-quest:notification-inbox-updated";
 
 function getCategory(
   kind: string,
@@ -40,11 +44,19 @@ export async function getNotificationInbox(): Promise<NotificationInboxItem[]> {
   }
 }
 
+export async function getUnreadNotificationCount(): Promise<number> {
+  const items = await getNotificationInbox();
+
+  return items.filter((item) => !item.isRead).length;
+}
+
 async function saveInbox(items: NotificationInboxItem[]): Promise<void> {
   await AsyncStorage.setItem(
     INBOX_STORAGE_KEY,
     JSON.stringify(items.slice(0, MAX_INBOX_ITEMS)),
   );
+
+  DeviceEventEmitter.emit(NOTIFICATION_INBOX_UPDATED_EVENT);
 }
 
 export async function recordNotification(
@@ -91,6 +103,8 @@ export async function markAllNotificationsAsRead(): Promise<void> {
 
 export async function clearNotificationInbox(): Promise<void> {
   await AsyncStorage.removeItem(INBOX_STORAGE_KEY);
+
+  DeviceEventEmitter.emit(NOTIFICATION_INBOX_UPDATED_EVENT);
 }
 
 export async function getUpcomingNotifications(): Promise<

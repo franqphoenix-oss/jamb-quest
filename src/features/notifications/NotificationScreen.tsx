@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   Pressable,
   ScrollView,
   Text,
@@ -12,6 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "@/hooks/useTheme";
 
 import {
+  clearNotificationInbox,
   getNotificationInbox,
   getUpcomingNotifications,
   markAllNotificationsAsRead,
@@ -82,6 +84,33 @@ export default function NotificationScreen() {
     await loadNotifications();
   };
 
+  const handleClearInbox = () => {
+    Alert.alert(
+      "Clear notification history?",
+      "This will remove all saved notifications from your notification centre.",
+      [
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+        {
+          text: "Clear",
+          style: "destructive",
+          onPress: () => {
+            void clearNotificationInbox()
+              .then(loadNotifications)
+              .catch((error) => {
+                Alert.alert(
+                  "Unable to clear history",
+                  error instanceof Error ? error.message : "Please try again.",
+                );
+              });
+          },
+        },
+      ],
+    );
+  };
+
   return (
     <SafeAreaView
       edges={["top"]}
@@ -113,13 +142,21 @@ export default function NotificationScreen() {
             Recent activity
           </Text>
 
-          {unreadCount > 0 && (
-            <Pressable onPress={() => void handleMarkAllRead()}>
-              <Text style={{ color: theme.colors.primary, fontSize: 12 }}>
-                Mark all read
-              </Text>
-            </Pressable>
-          )}
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+            {unreadCount > 0 && (
+              <Pressable onPress={() => void handleMarkAllRead()}>
+                <Text style={{ color: theme.colors.primary, fontSize: 12 }}>
+                  Mark all read
+                </Text>
+              </Pressable>
+            )}
+
+            {items.length > 0 && (
+              <Pressable onPress={handleClearInbox}>
+                <Text style={{ color: "#DC2626", fontSize: 12 }}>Clear</Text>
+              </Pressable>
+            )}
+          </View>
         </View>
 
         {isLoading ? (

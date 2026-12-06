@@ -225,6 +225,30 @@ async function saveRoadmapNotificationSettings(
   await AsyncStorage.setItem(ROADMAP_STORAGE_KEY, JSON.stringify(settings));
 }
 
+export async function saveRoadmapNotificationTime(
+  hour: number,
+  minute: number,
+): Promise<void> {
+  if (
+    !Number.isInteger(hour) ||
+    hour < 0 ||
+    hour > 23 ||
+    !Number.isInteger(minute) ||
+    minute < 0 ||
+    minute > 59
+  ) {
+    throw new Error("Invalid roadmap notification time.");
+  }
+
+  const settings = await getRoadmapNotificationSettings();
+
+  await saveRoadmapNotificationSettings({
+    ...settings,
+    hour,
+    minute,
+  });
+}
+
 async function cancelExistingRoadmapNotifications(): Promise<void> {
   const scheduled = await Notifications.getAllScheduledNotificationsAsync();
 
