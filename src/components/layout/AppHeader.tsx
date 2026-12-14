@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   DeviceEventEmitter,
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -47,7 +48,12 @@ export function AppHeader() {
   return (
     <View style={styles.container}>
       <View style={styles.brand}>
-        <Text style={styles.logo}>🎓</Text>
+        <Image
+          source={require("../../../assets/dashboard-logo.png")}
+          style={styles.logo}
+          resizeMode="contain"
+          accessibilityLabel="JAMB Quest academic cap"
+        />
         <Text style={[styles.name, { color: theme.colors.text }]}>
           jamb quest
         </Text>
@@ -105,7 +111,10 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   brand: { flexDirection: "row", alignItems: "center", gap: 8 },
-  logo: { fontSize: 25 },
+  logo: {
+    width: 32,
+    height: 32,
+  },
   name: { fontSize: 19, fontWeight: "800", letterSpacing: -0.5 },
   notification: {
     width: 38,
